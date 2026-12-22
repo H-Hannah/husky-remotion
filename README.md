@@ -31,10 +31,12 @@ npx remotion render preview-01-mudpig out/03-mudpig-preview.mp4 --scale=0.5 --cr
 
 ### 正式配音与输出
 
+首次配音时，在项目根目录执行 `cp -n .env.example .env`（macOS / Linux），或在 Cursor 中复制模板并命名为 `.env`。已有文件请保留。填写 Fish Audio 的 `FISH_API_KEY` 和之前使用的音色 ID `FISH_VOICE_ID`，可选的 `FISH_MODEL` 可以留空。Git 会忽略 `.env`。
+
 设置 Fish 环境变量并安装 ffprobe 后，从根目录执行以下步骤。确认 29 条新版口播全部生成后再重算句窗，避免覆盖草剪估值。
 
 ```bash
-node --env-file-if-exists=.env scripts/tts.mjs 01-mudpig
+node --env-file=.env scripts/tts.mjs 01-mudpig
 node scripts/timings.mjs 01-mudpig
 node scripts/lint.mjs 01-mudpig
 node scripts/hook-report.mjs 01-mudpig
