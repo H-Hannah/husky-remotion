@@ -1,8 +1,10 @@
+import {requireTopic} from './topics.mjs';
 // 用法：FISH_API_KEY=xxx node scripts/tts.mjs 02-wariwari <reference_id>
 import fs from 'node:fs';
 import path from 'node:path';
 
 const slug  = process.argv[2] || '02-wariwari';
+requireTopic(slug);
 const FORCE = process.argv.includes('--force');
 const only  = (process.argv.find((a) => a.startsWith('--only=')) || '').split('=')[1];
 const VOICE = process.argv[3] || process.env.FISH_VOICE_ID;

@@ -1,7 +1,9 @@
+import {requireTopic} from './topics.mjs';
 // 用法：node scripts/hook-report.mjs 02-wariwari
 import fs from 'node:fs';
 
 const slug = process.argv[2] || '02-wariwari';
+requireTopic(slug);
 const src = fs.readFileSync(`src/episodes/${slug}/episode.ts`, 'utf8');
 const timingsSrc = fs.existsSync(`src/episodes/${slug}/timings.ts`)
   ? fs.readFileSync(`src/episodes/${slug}/timings.ts`, 'utf8') : '';

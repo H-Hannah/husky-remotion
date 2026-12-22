@@ -1,5 +1,7 @@
 # 哈士奇拆游 · agent 工作约定（入口）
 
+第 04 期起先按 docs/topics.md 登记评分，执行 `node scripts/topics.mjs <slug>`。未评完或低于 85 分不得试玩、录制、写稿或制作。
+
 > 账号「哈士奇拆游」· 栏目「拆游日记」· Remotion 工程。
 > Cursor 会自动读本文件；每期指令只需写「按 AGENTS.md 写第 NN 期」。
 

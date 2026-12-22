@@ -1,9 +1,11 @@
+import {requireTopic} from './topics.mjs';
 // 用法：node scripts/prep.mjs 02-dogfood
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const slug = process.argv[2];
+requireTopic(slug);
 const dir = path.join('public/episodes', slug);
 const clipsDir = path.join(dir, 'clips');
 fs.mkdirSync(path.join(dir, 'frames'), {recursive: true});

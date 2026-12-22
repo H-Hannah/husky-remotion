@@ -1,7 +1,9 @@
+import {requireTopic} from './topics.mjs';
 // 用法：node scripts/lint.mjs 02-wariwari
 import fs from 'node:fs';
 
 const slug = process.argv[2] || '02-wariwari';
+requireTopic(slug);
 const src = fs.readFileSync(`src/episodes/${slug}/episode.ts`, 'utf8');
 let bad = 0;
 const fail = (m) => { bad++; console.log('✗', m); };

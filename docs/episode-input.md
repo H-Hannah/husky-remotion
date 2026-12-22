@@ -1,5 +1,7 @@
 # 本期输入包（模板）
 
+第 04 期起先按 docs/topics.md 登记评分，执行 `node scripts/topics.mjs <slug>`。未评完或低于 85 分不得试玩、录制、写稿或制作。
+
 > 上一期 `03-hanakakusen` 已成片（2026-12-22）。新一期开工前复制本节填空；踩坑先扫 `docs/husky-standard.md` §15。
 
 ## 0. 上期复盘（祛黑头 · 必避）
