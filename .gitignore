@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Remotion / build outputs
+out/
+dist/
+build/
+.remotion/
+.cache/
+.parcel-cache/
+coverage/
+*.tsbuildinfo
+
+# Render temp / large outputs
+# 按需取消注释：
+# public/episodes/02-wariwari
+# public/episodes/03-hanakakusen
+public/
+# renders/
+# output/
+# *.mp4
+# *.mov
+# 注意：不要忽略 public/ 下项目真正需要的素材
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Husky
+.husky/_/
+
+# Misc
+.eslintcache
+tmp/
+temp/

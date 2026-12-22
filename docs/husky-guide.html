@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哈士奇拆游 · 标准书 husky-guide V3</title>
+<style>
+:root{
+  --ink:#111110; --paper:#F6F1E7; --orange:#F28C28; --denim:#2E5E8C;
+  --red:#D93A2B; --muted:#8A8577; --line:#DFD9CC; --code:#14120F; --codefg:#EDE8DC;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.75 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* HERO */
+.hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;padding:58px 0 44px}
+.hero:after{content:"";position:absolute;right:-140px;top:-80px;width:420px;height:560px;
+  background:var(--orange);transform:rotate(17deg);opacity:.92}
+.hero .wrap{position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:.24em;font-weight:800;color:var(--denim)}
+.hero h1{font-size:54px;line-height:1.04;margin:12px 0 10px;font-weight:900;letter-spacing:-.01em}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero .sub{font-size:18px;color:#C9C3B4;max-width:640px;margin:0}
+.hero .metas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero .metas span{border:1px solid rgba(246,241,231,.32);padding:4px 10px;font-size:12px;letter-spacing:.04em}
+
+/* TOC */
+.toc{background:#fff;border-bottom:1px solid var(--line);padding:20px 0}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 16px;font-size:13px}
+.toc li a{color:var(--ink)}
+.toc li b{color:var(--denim);font-weight:800;margin-right:6px}
+@media(max-width:860px){.toc ol{grid-template-columns:repeat(2,1fr)}}
+
+/* SECTION */
+section{padding:54px 0;border-bottom:1px solid var(--line)}
+.sec-tag{display:inline-block;font-size:12px;letter-spacing:.2em;font-weight:800;color:var(--denim)}
+h2.sec{font-size:40px;line-height:1.15;font-weight:900;margin:8px 0 18px;letter-spacing:-.01em}
+h2.sec span{color:var(--orange)}
+h3.sub{font-size:18px;font-weight:900;margin:30px 0 8px;padding-left:10px;border-left:4px solid var(--orange)}
+p.lead{font-size:17px;color:#2A2A26;margin:0 0 18px}
+p.muted{color:var(--muted);font-size:14px}
+.muted{color:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);padding:18px 20px}
+.card h3{font-size:16px;font-weight:900;margin:0 0 8px}
+.card h3 i{display:block;font-style:normal;font-size:11px;letter-spacing:.18em;color:var(--denim);font-weight:800;margin-bottom:2px}
+ul.tight{margin:0;padding-left:18px;font-size:14.5px}
+ul.tight li{margin:5px 0}
+
+.steps{display:grid;gap:10px}
+.step{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ink);padding:12px 16px}
+.step b{display:block;font-size:15px;margin-bottom:2px}
+.step p{margin:0;font-size:14.5px;color:#2A2A26}
+
+.dots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:860px){.dots{grid-template-columns:1fr}}
+.dot{background:#fff;border:1px solid var(--line);padding:12px 14px}
+.dot b{display:block;font-size:14.5px;margin-bottom:2px}
+.dot span{font-size:13.5px;color:#3A382F}
+
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin:10px 0 4px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--paper);font-weight:800;font-size:13px;letter-spacing:.04em}
+td code{white-space:nowrap}
+
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+  background:#EFEADD;padding:1px 5px;border-radius:0}
+pre{background:var(--code);color:var(--codefg);padding:16px 18px;margin:10px 0 18px;overflow:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;border-radius:0}
+pre code{background:none;padding:0;font-size:inherit}
+
+.tag{display:inline-block;font-size:12px;font-weight:900;padding:2px 8px;color:#fff;letter-spacing:.06em}
+.tag.green{background:#12A150}
+.tag.yellow{background:#C98A00}
+.tag.red{background:var(--red)}
+.tag.orange{background:var(--orange)}
+.tag.denim{background:var(--denim)}
+
+.landing{background:#fff;border:1px solid var(--line);padding:20px 24px;margin-top:18px}
+.landing ol{margin:8px 0 0;padding-left:22px;font-size:15px}
+.landing li{margin:6px 0}
+footer{background:var(--ink);color:#9A9486;padding:22px 0;font-size:12.5px;letter-spacing:.04em}
+footer b{color:var(--paper)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">HUSKY STANDARD · V3 · 色板 v2 / Remotion 管线</div>
+    <h1>哈士奇<em>拆游</em>标准书</h1>
+    <p class="sub">一只替你去玩怪游戏的哈士奇，把游戏拆开看看里面是什么。</p>
+    <div class="metas">
+      <span>账号「哈士奇拆游」</span>
+      <span>栏目「拆游日记」</span>
+      <span>出镜 哈士奇</span>
+      <span>16:9 · 1920×1080 → 2560×1440</span>
+      <span>色板 v2（橙/蓝/墨/米白）</span>
+      <span>配套 docs/persona-guide.md</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <ol>
+      <li><a href="#s1"><b>01</b>人设</a></li>
+      <li><a href="#s2"><b>02</b>拆的三刀</a></li>
+      <li><a href="#s3"><b>03</b>六段结构</a></li>
+      <li><a href="#s4"><b>04</b>视觉</a></li>
+      <li><a href="#s4b"><b>04B</b>美术语言</a></li>
+      <li><a href="#s5"><b>05</b>组件</a></li>
+      <li><a href="#s6"><b>06</b>时长与同步</a></li>
+      <li><a href="#s7"><b>07</b>幕型</a></li>
+      <li><a href="#s8"><b>08</b>外壳与道具</a></li>
+      <li><a href="#s9"><b>09</b>音频</a></li>
+      <li><a href="#s10"><b>10</b>数据字段</a></li>
+      <li><a href="#s11"><b>11</b>文案规则</a></li>
+      <li><a href="#s12"><b>12</b>流程</a></li>
+      <li><a href="#s13"><b>13</b>验收清单</a></li>
+      <li><a href="#s14"><b>14</b>选题三色灯</a></li>
+      <li><a href="#s15"><b>15</b>每期输入包</a></li>
+      <li><a href="#s16"><b>16</b>V3 变更</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+
+<section id="s1"><div class="wrap">
+  <span class="sec-tag">01 / PERSONA</span>
+  <h2 class="sec">哈士奇<span>是谁</span></h2>
+  <p class="lead">人设不是画风，是<b>观众能预期的反应模式</b>。全系列固定，不许改。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><i>IDENTITY</i>角色卡</h3>
+      <table>
+        <tr><td>名字</td><td><b>哈士奇</b>（观众可叫「哈姐」「小哈」）</td></tr>
+        <tr><td>身份</td><td>自封的试玩员——不是测评人，不是老师</td></tr>
+        <tr><td>性格</td><td>好奇、嘴硬、手笨；怕脏又爱凑热闹</td></tr>
+        <tr><td>动机</td><td>看到怪游戏就想戳一下</td></tr>
+        <tr><td>说话</td><td>短句、第一人称「哈士奇」；不卖萌、不卖惨、不喊家人们</td></tr>
+        <tr><td>承诺</td><td><b>替你玩一遍，把怪的地方拆给你看。</b></td></tr>
+        <tr><td>反应模式</td><td>好奇 → 上手 → 上头 → 被坑/破防 → 嘴硬 → 拆穿 → 得意/自嘲</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3><i>CATCHPHRASES</i>口头禅（5 句，一字不改）</h3>
+      <ul class="tight">
+        <li>「哈士奇今天又拆了一个怪游戏。」</li>
+        <li>「拆开一看，里面全是……」</li>
+        <li>「别学，我替你拆过了。」</li>
+        <li>「这游戏是给人玩的吗？」</li>
+        <li>「下期拆哪个？评论区点名。」</li>
+      </ul>
+      <h3 style="margin-top:14px"><i>NEVER</i>禁区</h3>
+      <ul class="tight">
+        <li>不教攻略、不给“推荐指数”式营销腔</li>
+        <li>不喊「家人们」「宝子们」、不卖惨、不擦边</li>
+        <li>不把「猎奇 / 恶心 / 精神污染」当主词</li>
+        <li>不说「教你」「一起进步」——是“替你去”，不是“带你学”</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">三爱好 · 两怕 · 两脾气（每期至少各露一个）</h3>
+  <div class="grid3">
+    <div class="card"><h3><i>LIKES</i>三爱好</h3>
+      <ul class="tight"><li><b>拆</b>——见什么都想拆开</li><li><b>闻</b>——上手前先凑近闻</li><li><b>吃狗粮</b>——评分用狗粮</li></ul>
+    </div>
+    <div class="card"><h3><i>FEARS</i>两怕（反差笑点）</h3>
+      <ul class="tight"><li>怕<b>洗澡</b></li><li>怕<b>剪指甲</b></li><li>怕<b>巧克力</b></li></ul>
+    </div>
+    <div class="card"><h3><i>TEMPERS</i>两条小脾气</h3>
+      <ul class="tight"><li><b>嘴硬</b>：被坑绝不认自己菜</li><li><b>手贱</b>：见按钮就按、见缝就戳</li></ul>
+    </div>
+  </div>
+
+  <h3 class="sub">与观众的关系 / 成长线</h3>
+  <ul class="tight">
+    <li>观众是<b>点菜的人</b>，评论区 = <b>点菜台</b>；固定说法「评论区点名，哈士奇去吃。」</li>
+    <li>每期开头：《拆游日记》<b>第 N 篇</b>；角标 <code>哈士奇拆游 · 日本怪游戏 NN/??</code>（NN 递增）</li>
+    <li>可加一句累计：「这是哈士奇拆过的第 N 个怪游戏。」</li>
+  </ul>
+  <p class="muted">配套文档：<code>docs/persona-guide.md</code>（人设与编导手册 v2，本页是它的摘要）。</p>
+</div></section>
+
+<section id="s2"><div class="wrap">
+  <span class="sec-tag">02 / CORE</span>
+  <h2 class="sec">拆的<span>三刀</span></h2>
+  <p class="lead">这批日本免费网页小游戏没机制可拆、没坑可避——所以「拆」拆的不是机制，是<b>它凭什么怪、凭什么让人上头</b>。</p>
+
+  <table>
+    <thead><tr><th>刀</th><th>拆什么</th><th>哈士奇的问题</th></tr></thead>
+    <tbody>
+      <tr><td><b>第一刀 · 拆规则</b></td><td>一句话讲清怎么玩（30 秒内说完）</td><td>「就这？」</td></tr>
+      <tr><td><b>第二刀 · 拆反应</b></td><td>最怪、最好笑、最反常识的 1–3 个点</td><td>「它凭什么？」</td></tr>
+      <tr><td><b>第三刀 · 拆后劲</b></td><td>为什么玩着玩着就上头 / 什么时候该关掉</td><td>「我为什么还想再来一次？」</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">拆 = 拆机制 + 拆套路 + 拆家（哈士奇天性）。简单游戏里，<b>怪点就是一切</b>；没有怪点就换游戏，别硬写。</p>
+</div></section>
+
+<section id="s3"><div class="wrap">
+  <span class="sec-tag">03 / STRUCTURE</span>
+  <h2 class="sec">每期<span>六段</span></h2>
+  <table>
+    <thead><tr><th>段</th><th>时长</th><th>干什么</th></tr></thead>
+    <tbody>
+      <tr><td>0 钩子</td><td>0–5s</td><td>最离谱的一帧 + 一句冲突句（≤12 字）</td></tr>
+      <tr><td>1 立卡</td><td>5–20s</td><td>拆游档案卡：名字 / 作者 / 免费 / 时长 / 怎么玩</td></tr>
+      <tr><td>2 上手</td><td>20–40s</td><td>哈士奇第一次玩，正常预期</td></tr>
+      <tr><td>3 怪点</td><td>40–70s</td><td>2–3 个「怪」的时刻，每 3–5 秒一次反应</td></tr>
+      <tr><td>4 后劲</td><td>70–90s</td><td>玩进去之后的状态（上头 / 破防 / 自我怀疑）</td></tr>
+      <tr><td>5 收尾</td><td>90–100s</td><td>狗粮评分 + 三问 + 下期 + 评论区点名</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">总时长 60–100 秒；一行一意、字幕永远一行（≤26 字）。</p>
+</div></section>
+
+<section id="s4"><div class="wrap">
+  <span class="sec-tag">04 / VISUAL</span>
+  <h2 class="sec">画布<span>色板 v2 · 字</span></h2>
+
+  <div class="grid3">
+    <div class="card"><h3><i>CANVAS</i>画布</h3>
+      <ul class="tight">
+        <li>逻辑画布 <b>1920×1080</b>，<b>30fps</b></li>
+        <li>渲染 <code>--scale=1.3333333333333333</code> → <b>2560×1440</b>（16:9）</li>
+        <li>录屏区：<b>0–940</b>（STAGE_H）贴顶全宽</li>
+      </ul>
+    </div>
+    <div class="card"><h3><i>SUB BAR</i>字幕黑带</h3>
+      <ul class="tight">
+        <li><b>940–1080</b>（140px）纯黑</li>
+        <li>字幕单行居中，<code>whiteSpace: nowrap</code></li>
+        <li>字号自适应：≤16 字 48px / ≤22 字 42px / 更长 36px</li>
+      </ul>
+    </div>
+    <div class="card"><h3><i>TYPE</i>字体</h3>
+      <ul class="tight">
+        <li>Noto Sans SC / PingFang SC（一家黑体，不混搭）</li>
+        <li>标题 <b>900</b>（Heavy）／字幕 <b>600</b></li>
+        <li>字号只 3 档：48 / 92 / 118（另有 130 自嘲）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">色板 v2 —— 向角色取色（护目镜橙 + 背带裤蓝 + 墨 + 米白）</h3>
+  <table>
+    <thead><tr><th>Token</th><th>值</th><th>占比</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td><code>ink</code></td><td>#111110</td><td>~60%</td><td>底</td></tr>
+      <tr><td><code>paper</code></td><td>#F6F1E7</td><td>~25%</td><td>主字（米白，比纯白更手绘）</td></tr>
+      <tr><td><code>orange</code></td><td>#F28C28</td><td>~8%</td><td><b>主强调 · 哈士奇专属</b>：钩子大字、印章、角标、橙楔</td></tr>
+      <tr><td><code>denim</code></td><td>#2E5E8C</td><td>~5%</td><td>副强调：「我以为」标签、进度 num、角标字</td></tr>
+      <tr><td><code>red</code></td><td>#D93A2B</td><td>~2%</td><td>只给语义：结果 / 警报 /「实际」标签 / 箭头</td></tr>
+      <tr><td><code>muted</code></td><td>#8A8577</td><td>—</td><td>次要说明</td></tr>
+      <tr><td><code>line</code></td><td>#2A2A26</td><td>—</td><td>分隔线</td></tr>
+    </tbody>
+  </table>
+  <ul class="tight">
+    <li><b>一屏最多 3 色</b>：墨 + 米白 + 一个强调色。</li>
+    <li><b>橙色只给“哈士奇的东西”</b>（它的字、它的印章、它的角标）→ 形成条件反射。</li>
+    <li><code>versus</code> 里「我以为」永远 <b>denim 蓝</b>、「实际」永远 <b>red 红</b>，别混。</li>
+    <li>旧键名（white / yellow / cyan / pink / gray）已在 <code>theme.ts</code> 中映射到 v2，旧代码自动生效。</li>
+  </ul>
+
+  <h3 class="sub">标题规范</h3>
+  <ul class="tight">
+    <li>整行居中、统一字号、<b>±2.5° 微斜</b>；米白字 + 黑硬影 5px；底牌 ≤2 张。</li>
+    <li>第 02 期起，钩子是竖着的一句，站在 0–940 正中：上句 118 / cy 276，数字 190 / cy 466，下句 92 / cy 676。洗泥猪仍是 118px / cy 188 &amp; 330。</li>
+    <li>封面从第 02 期起见 <code>docs/cover-spec.md</code>。洗泥猪仍是两行 112px / left 1300。</li>
+    <li>形状：<b>圆角 0</b>、严格四边形；禁毛刺/锯齿/星纹/渐变发光；手绘描边只属于立绘层。</li>
+  </ul>
+</div></section>
+
+<section id="s4b"><div class="wrap">
+  <span class="sec-tag">04B / ART DIRECTION</span>
+  <h2 class="sec">美术<span>语言</span></h2>
+  <p class="lead">一句话定调：<b>手绘角色 × 工程图纸 UI</b>。角色有笔触（粗黑蜡笔、歪线、平涂），界面是硬的（直角、色块、硬影、无渐变）——两者的反差就是风格。别让它们长得一样。</p>
+
+  <div class="grid3">
+    <div class="card"><h3><i>3 RULES</i>三条原则</h3>
+      <ul class="tight">
+        <li><b>一屏一焦点</b>：录屏 / 大字 / 立绘，只让一个说话</li>
+        <li><b>硬边 + 硬影</b>：圆角 0、5px 硬影、无模糊</li>
+        <li><b>橙色只给哈士奇</b>：它的字、它的章、它的角标</li>
+      </ul>
+    </div>
+    <div class="card"><h3><i>GRID</i>网格与留白</h3>
+      <ul class="tight">
+        <li>边距 <b>64</b>；间距只用 8 的倍数：8 / 16 / 24 / 32 / 48 / 64 / 96</li>
+        <li>四区：录屏 0–940 ｜ 字幕带 940–1080 ｜ 立绘区 x 20–460 ｜ 信息区 x 1180–1700</li>
+        <li>留白 ≥15%；文字永不贴边（≥64）</li>
+      </ul>
+    </div>
+    <div class="card"><h3><i>HIERARCHY</i>视觉层级</h3>
+      <ul class="tight">
+        <li><b>L1</b> 录屏 / 背景 —— 100% 面积，永远最大</li>
+        <li><b>L2</b> 大字 92–130 · 900 · paper + 硬影</li>
+        <li><b>L3</b> 立绘 420–820 ／ 印章 64</li>
+        <li><b>L4</b> 字幕 48 / 42 / 36 · 600</li>
+        <li><b>L5</b> 角标 / 编号 / 说明 28–34</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">形状 / 描边 / 阴影</h3>
+  <table>
+    <thead><tr><th>项</th><th>规范</th><th>禁止</th></tr></thead>
+    <tbody>
+      <tr><td>圆角</td><td><b>0</b>，严格四边形</td><td>圆角卡片、药丸按钮</td></tr>
+      <tr><td>描边</td><td><b>5px</b> 黑（印章 8px）</td><td>双描边、渐变描边、发光</td></tr>
+      <tr><td>阴影</td><td><b>0 5px 0 #000</b>（硬影）</td><td>模糊阴影、投影、外发光</td></tr>
+      <tr><td>图形</td><td>矩形色块、粗箭头、印章框、编号圆点</td><td>锯齿、毛刺、星纹、斜切、粒子</td></tr>
+      <tr><td>质感</td><td>角色：粗蜡笔 + 线条抖动 + 平涂<br>UI：干净硬边；背景可加 3–5% 纸纹</td><td>把 UI 也做成手绘（会糊层级）</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">图形词汇表（全系列只用这几样）</h3>
+  <table>
+    <thead><tr><th>元素</th><th>长什么样</th><th>颜色</th></tr></thead>
+    <tbody>
+      <tr><td>箭头</td><td>粗直角箭头，只在“结果 / 转折”处</td><td>red</td></tr>
+      <tr><td>标签</td><td>56px 矩形色块 + 文字（我以为 / 实际）</td><td>denim / red</td></tr>
+      <tr><td>印章</td><td>8px 边框 · -6° · 64px 字</td><td>orange / red</td></tr>
+      <tr><td>编号</td><td><code>01/??</code> · 28px · 固定角落</td><td>denim</td></tr>
+      <tr><td>芯片 steps</td><td>白底 · 88 高 · 末块红底</td><td>paper / red</td></tr>
+      <tr><td>计量条</td><td>5 格 · 96×40 · 5px 边</td><td>denim → red</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">动效语言：只有 3 种</h3>
+  <table>
+    <thead><tr><th>动作</th><th>用在哪</th><th>参数</th></tr></thead>
+    <tbody>
+      <tr><td><b>pop 弹入</b></td><td>大字 / 印章 / 标签出现</td><td>spring damping 12–18 · stiffness 200 · 6–12 帧</td></tr>
+      <tr><td><b>whoosh 硬切</b></td><td>幕切换</td><td>1 帧切 + 20 帧 whoosh 音 · 0.35</td></tr>
+      <tr><td><b>punch / zoom</b></td><td>离谱瞬间</td><td>1 → 1.25 → 1 · 18–42 帧 · 只剩这个在动</td></tr>
+    </tbody>
+  </table>
+  <ul class="tight">
+    <li><b>节奏</b>：每 3–5 秒画面必有变化；<b>同一时刻只允许 1 个元素在动</b>。</li>
+    <li><b>立绘说话抖动</b>：≤5px / ≤1.4°，别摇成风铃；不说话时几乎静止。</li>
+    <li>禁止：转圈、闪烁、渐变过渡、粒子、打字机。</li>
+  </ul>
+
+  <h3 class="sub">字幕排版</h3>
+  <ul class="tight">
+    <li>一行 · 居中 · ≤26 字；48 / 42 / 36 三档；行高 1.2；离画面留 8px 呼吸。</li>
+    <li>不描边（用硬影），不加底条（940 以下本来就是黑带）。</li>
+    <li>强调只在配音里（<code>&lt;stress&gt;</code>），画面上不花字、不通红。</li>
+  </ul>
+
+  <h3 class="sub">封面 / 缩略图</h3>
+  <ul class="tight">
+    <li>第 02 期起的封面以 <code>docs/cover-spec.md</code> 为准。参考成片 <code>out/cover-02-wariwari.png</code>。</li>
+    <li>洗泥猪不回改：橙楔 + 立绘 + 两行标题 + 承诺字。</li>
+  </ul>
+
+  <h3 class="sub">反例（一眼就能看出“没审美”的 5 种）</h3>
+  <div class="dots">
+    <div class="dot"><b>一屏三行字 + 立绘 + 打字机</b><span>焦点打架</span></div>
+    <div class="dot"><b>花字 / 描边字 / 渐变字</b><span>毁层级、廉价</span></div>
+    <div class="dot"><b>圆角卡片 + 模糊阴影</b><span>和硬边体系冲突</span></div>
+    <div class="dot"><b>一屏超过 3 种颜色</b><span>没有主次</span></div>
+    <div class="dot"><b>同一刻两个东西在动</b><span>看不出焦点</span></div>
+  </div>
+</div></section>
+
+<section id="s5"><div class="wrap">
+  <span class="sec-tag">05 / COMPONENTS</span>
+  <h2 class="sec">这版<span>组件</span></h2>
+  <p class="lead">Remotion 工程里的“组件”= <code>src/kit</code> 与 <code>src/scenes</code> 的现成积木，全部参数化。</p>
+
+  <table>
+    <thead><tr><th>组件</th><th>文件</th><th>参数 / 坐标（逻辑）</th><th>用法</th></tr></thead>
+    <tbody>
+      <tr><td><b>ClipBox</b></td><td><code>kit/Clip.tsx</code></td><td>clip{cls, frames, rate}；<code>objectFit: cover</code>、顶端对齐；STAGE_H=940</td><td>录屏，铺满 0–940；可按 rate 快进，不剪；<code>holdTo</code> 冻最后一帧</td></tr>
+      <tr><td><b>Puppet</b></td><td><code>kit/Puppet.tsx</code></td><td>emo（normal/think/angry/happy）；size 420 / x 20 / down 180；enter: faceIn / whipIn / dropIn</td><td>立绘；靠 TalkCtx 判断在不在说话 → 说话时抖动</td></tr>
+      <tr><td><b>Sub</b></td><td><code>kit/Sub.tsx</code></td><td>top 940，宽 1920，单行 nowrap；字号 48/42/36 自适应</td><td>字幕（= text，永远一行）</td></tr>
+      <tr><td><b>BigText</b></td><td><code>kit/BigText.tsx</code></td><td>cx 1300 / cy 195 / size 92（react 幕）；spring 弹入 + 位移 + 转正 + pop 音效</td><td>吐槽大字、钩子标题、结论</td></tr>
+      <tr><td><b>Stamp</b></td><td><code>kit/Stamp.tsx</code></td><td>cx 1320–1340；±2.5°；orange 边</td><td>「别学」「评论区告诉我」「这游戏是给人玩的吗」</td></tr>
+      <tr><td><b>WeirdMeter</b></td><td><code>kit/WeirdMeter.tsx</code></td><td>5 格；denim → red 满格；每期 ≤2 次</td><td>离谱升级幕的总结</td></tr>
+      <tr><td><b>Backdrop</b></td><td><code>kit/Backdrop.tsx</code></td><td>只占 0–940；游戏截图 + 暗角 + 「拆」水印 + 角标；无图则橙楔</td><td><b>永远垫底</b>——没录屏的那一帧就看它</td></tr>
+      <tr><td><b>Voice</b></td><td><code>kit/Voice.tsx</code></td><td>按 <code>episodes/&lt;slug&gt;/tts/&lt;sceneId&gt;-&lt;lineId&gt;.mp3</code> 自动挂</td><td>每句一条配音</td></tr>
+      <tr><td><b>Sfx</b></td><td><code>kit/Sfx.tsx</code></td><td>whoosh（幕切换）+ pop（大字弹出）+ ding（印章）</td><td>音频纪律见 §09</td></tr>
+      <tr><td><b>lineWindows</b></td><td><code>kit/lineWindows.ts</code></td><td>有 timings 按音频时长排窗口；无则按字数兜底</td><td>字幕 + 配音 + 说话抖动的唯一时间源</td></tr>
+      <tr><td><b>CueCtx / TalkCtx</b></td><td><code>kit/CueCtx.tsx</code></td><td><code>useCues(scene)</code>；TalkCtx 供 Puppet 读“是否在说话”</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">分层（从下到上）</h3>
+<pre>Backdrop（游戏截图 + 暗角）          ← Episode.tsx，永远垫底
+  → ClipBox（录屏，播的时候盖住背景）
+  → BigText / Stamp / WeirdMeter / Steps / Versus
+  → Puppet
+  → Sub（字幕带）＋ Sfx / Voice</pre>
+</div></section>
+
+<section id="s6"><div class="wrap">
+  <span class="sec-tag">06 / TIMING</span>
+  <h2 class="sec">时长<span>与音画同步</span></h2>
+  <p class="lead">顺序不能反：<b>先保语音，再保录屏</b>。录屏允许倍速快进，但绝不截断。</p>
+
+<pre>voiceFrames = 6 + Σ( round(音频秒数 × 30) + 6 ) + 12
+total       = max( 手填 total（下限）, voiceFrames, 60 )
+若该幕有 clips 且 type ∈ {reaction, escalation}：
+    rate  = clamp( clipFrames / max(1, total − 12), 0.5, 2.5 )
+    total = max( total, ceil(clipFrames / rate) + 12 )
+opening-hook 的片段不吃 rate（0.8s 钩子，保持 1×）</pre>
+
+  <ul class="tight">
+    <li>字幕 / 配音窗口 = 每句音频时长 + 句间 6 帧（<code>lineWindows</code>）；</li>
+    <li>句子太长时窗口被撑长 → 整幕变长；<b>手填 total 只能加大，不能缩短</b>；</li>
+    <li>录屏播完后若还有空余：末截必须 <code>holdTo = scene.total</code> 冻最后一帧；禁止中间露空 Backdrop；</li>
+    <li>大字 / 结尾下期与爪印跟口播句窗走，禁止幕长百分比（见 <code>husky-standard.md</code> §15）；</li>
+    <li>如果 <code>ep.timings</code> 缺失 / key 对不上 → 语音按 0 算，整片会缩到 24 秒（合成时长也别用 <code>totalFrames()</code>，要用 resolve 后的 <code>episodeFrames()</code>）。</li>
+  </ul>
+</div></section>
+
+<section id="s7"><div class="wrap">
+  <span class="sec-tag">07 / SCENES</span>
+  <h2 class="sec">六个<span>幕型</span></h2>
+  <table>
+    <thead><tr><th>type</th><th>画面</th><th>关键字段</th><th>用在哪</th></tr></thead>
+    <tbody>
+      <tr><td><b>opening-hook</b></td><td>0.8s 最离谱切片 + 两行钩子标题 → 切大承诺字 + 印章</td><td>clips, titles[2], bigtext, stamp, emo</td><td>段 0 钩子</td></tr>
+      <tr><td><b>reaction</b></td><td>切片（1–n 段）+ 62% 处 reactionZoom + 吐槽大字 + 立绘</td><td>clips, bigtext, emo</td><td>段 2–4 上手/怪点/后劲</td></tr>
+      <tr><td><b>versus</b></td><td>左 denim「我以为」/ 右 red「实际」/ 中间红箭头 / 结果 94px</td><td>versus{left,right,result}</td><td>反差最强的一句</td></tr>
+      <tr><td><b>escalation</b></td><td>2–3 连切片 + weirdMeter 5 格 + 印章</td><td>clips, weirdMeter:5, stamp</td><td>离谱升级 / 破防高潮</td></tr>
+      <tr><td><b>steps</b></td><td>4 条规则芯片（末块 red）+ 大字</td><td>steps[4]</td><td>拆规则 / 拆判定</td></tr>
+      <tr><td><b>final</b></td><td>自嘲大字 → 下期预告大字 + 印章 → 三句字幕 → happy</td><td>bigtexts[2], stamp, emo</td><td>段 5 收尾</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">纯字幕幕（<code>clips: []</code>）同样有 Backdrop 垫底，不会黑屏。</p>
+</div></section>
+
+<section id="s8"><div class="wrap">
+  <span class="sec-tag">08 / SHELL &amp; PROPS</span>
+  <h2 class="sec">外壳<span>与固定道具</span></h2>
+
+  <div class="grid3">
+    <div class="card"><h3><i>OPENING</i>开场钩子</h3>
+      <ul class="tight">
+        <li>0.8s 最离谱切片，不剧透全貌</li>
+        <li>两行钩子标题 118px / cx1325 / cy188 &amp; 330（≤12 字）</li>
+        <li>切大承诺字「哈士奇拆过了」+ 印章「别学」</li>
+      </ul>
+    </div>
+    <div class="card"><h3><i>ENDING</i>结尾</h3>
+      <ul class="tight">
+        <li>评分大字 + 狗粮 → 口播「下期」时揭秘游戏名</li>
+        <li>口播「评论区」时爪印打字机；勿按幕长 52% 切</li>
+        <li>三句字幕：交差 / 下期 / 评论点名</li>
+      </ul>
+    </div>
+    <div class="card"><h3><i>COVER</i>封面</h3>
+      <ul class="tight">
+        <li>第 02 期起：<code>docs/cover-spec.md</code>。母版 <code>src/Cover.tsx</code></li>
+        <li>右侧 L 品牌角（竖轨+顶条），非旋转大楔形</li>
+        <li>洗泥猪保持旧封面，不套新版</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">狗粮评分（1–5 根）</h3>
+  <table>
+    <thead><tr><th>分</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>1 根</td><td>狗都不玩</td></tr>
+      <tr><td>2 根</td><td>实在没事可玩</td></tr>
+      <tr><td>3 根</td><td>有点东西</td></tr>
+      <tr><td>4 根</td><td>上头，别学我</td></tr>
+      <tr><td>5 根</td><td>经典，快去玩</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">拆游档案卡（6 格）· 三问 · 角标</h3>
+  <ul class="tight">
+    <li>档案卡：<code>游戏名 / 作者 / 价格 / 一局多久 / 怎么玩（一句） / 最怪的一点</code></li>
+    <li>三问（结尾必答）：它是什么？它怪在哪？你会不会自己去玩？</li>
+    <li>角标：<code>哈士奇拆游 · 日本怪游戏 NN/??</code>，一版用满一个系列</li>
+    <li>结尾句式：这期的坑，哈士奇替你踩过了。下期拆 XXX，你想让哈士奇拆哪个，评论区点名。</li>
+  </ul>
+</div></section>
+
+<section id="s9"><div class="wrap">
+  <span class="sec-tag">09 / AUDIO</span>
+  <h2 class="sec">声音<span>纪律</span></h2>
+  <table>
+    <thead><tr><th>轨</th><th>来源</th><th>音量</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>游戏原声</td><td>录屏自带（ClipBox 不静音）</td><td><code>volume 0.9</code></td><td>主角。录屏原声若混进人声则静音，只靠 SFX</td></tr>
+      <tr><td>旁白 TTS</td><td>fish.audio（<code>s3-pro</code>，固定 reference_id，zh-CN，speed 1.08）</td><td>1.0</td><td>一句一个 mp3；跑 <code>scripts/tts.mjs</code> → <code>timings.mjs</code></td></tr>
+      <tr><td>BGM</td><td>可选（不强制；全系列固定一首）</td><td>≤0.1</td><td>有游戏原声时不铺或极低</td></tr>
+      <tr><td>转场 whoosh</td><td><code>common/sfx/whoosh.wav</code></td><td>0.35</td><td>每个幕切换一次</td></tr>
+      <tr><td>弹字 pop</td><td><code>common/sfx/pop.wav</code></td><td>0.3</td><td>BigText 弹出时</td></tr>
+      <tr><td>盖章 ding</td><td><code>common/sfx/ding.wav</code></td><td>0.4</td><td>Stamp 出现时</td></tr>
+    </tbody>
+  </table>
+  <ul class="tight">
+    <li>成片 −18.0 LUFS；同刻 ≤1 个音效，音效不叠口播。</li>
+    <li>TTS 前把 <code>&lt;stress&gt;/&lt;slow&gt;</code> 标签剥掉（fish 不认）；要情绪可换 fish 的 <code>[bracket]</code> 指令。</li>
+    <li>只重配某句：<code>node scripts/tts.mjs &lt;slug&gt; &lt;voice_id&gt; --only=s05-run2 --force</code></li>
+  </ul>
+</div></section>
+
+<section id="s10"><div class="wrap">
+  <span class="sec-tag">10 / DATA</span>
+  <h2 class="sec">每期数据<span>字段</span></h2>
+  <p class="lead">每期只有一个文件：<code>src/episodes/&lt;slug&gt;/episode.ts</code>；素材在 <code>public/episodes/&lt;slug&gt;/</code>。</p>
+
+<pre>export const episode02: Episode = {
+  slug: '02-wariwari', episode: '02', title: '掰筷子', series: '哈士奇拆游',
+
+  // —— 必填四字段（assertEpisode 会检查）——
+  hook:   '掰筷子，五五开才算赢',          // 一句话前提
+  killer: '两个广告，换回第一双的 50%。',   // 可截图传播的那一句
+  score:  4,                                // 狗粮评分 1–5
+  next:   '帮同事祛黑头',                    // 下期游戏
+
+  bgm: 'common/bgm/main-01.mp3',            // 可省
+  tts: true,                                // 打开后自动读 tts/&lt;sceneId&gt;-&lt;lineId&gt;.mp3
+  timings,                                  // 来自 ./timings.ts（scripts/timings.mjs 生成）
+  bg: 'episodes/02-wariwari/bg/game.png',   // 整期默认背景图，scene.bg 可覆盖
+  cover: { titleLines: [...], promise, badge, progress, puppet },
+  publish: { title, tags, desc, pinned },
+
+  scenes: [{
+    id: 's04-run1', type: 'reaction', total: 60,
+    clips: [{ key: 'v1', cls: 'V1', frames: 420 }],   // rate 由 resolve 算
+    bigtext: '第一轮', emo: 'normal',
+    lines: [
+      { id: 1, text: '第一双，便利店筷子，一掰就开。', tone: 'curious, amused' },
+      { id: 2, text: '第二双，咔嚓。', say: '第二双，&lt;stress&gt;咔嚓&lt;/stress&gt;。', tone: 'mock-shocked, deadpan' },
+    ],
+  }],
+};</pre>
+
+  <table>
+    <thead><tr><th>字段</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td><code>text</code></td><td>字幕文本；<b>≤26 字</b>，一行</td></tr>
+      <tr><td><code>say</code></td><td>TTS 文本；去标签后必须 === text；每句 ≤1 <code>&lt;stress&gt;</code> + ≤1 <code>&lt;slow&gt;</code></td></tr>
+      <tr><td><code>tone</code></td><td>白名单：curious / challenging / teasing / amused / deadpan / annoyed / mock-shocked / proud / excited / smug</td></tr>
+      <tr><td><code>clips[].cls</code></td><td>对应 <code>public/episodes/&lt;slug&gt;/clips/&lt;cls&gt;.mp4</code></td></tr>
+      <tr><td><code>total</code></td><td>手填值只是<b>下限</b>（≥60）；真时长由语音/片段算出</td></tr>
+      <tr><td><code>bgFrom / bgTo / bgFade</code></td><td>可选：背景只显示某一段（默认整幕）</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="s11"><div class="wrap">
+  <span class="sec-tag">11 / COPY</span>
+  <h2 class="sec">文案<span>规则</span></h2>
+  <ul class="tight">
+    <li><b>一行一意，≤26 字</b>；字幕永远只一行。</li>
+    <li>具体动作和数字优先（「绕着猪转了 21 圈」优于「转了好久」）。</li>
+    <li>梗的公式：<b>具体 + 反差 + 承认</b>
+      ——「我以为冲两下就干净 → 实际还剩最后一撮在头顶 → 行吧，我就是手笨。」</li>
+    <li>每期 ≥1 句<b>狗视角自嘲</b>：「作为一只狗，我觉得人类做这个游戏是真的闲。」</li>
+    <li>每期埋 <b>2 句 killer</b>（做标题/封面/热评）。</li>
+    <li>禁用词：猎奇、恶心、精神污染、家人们、宝子们、教你、一起进步、太离谱了（空话）。</li>
+  </ul>
+</div></section>
+
+<section id="s12"><div class="wrap">
+  <span class="sec-tag">12 / PIPELINE</span>
+  <h2 class="sec">每期<span>流程</span></h2>
+  <div class="steps">
+    <div class="step"><b>0 · 填输入包</b><p>按 §15 填 <code>docs/episode-input.md</code>（游戏信息 / clips 描述 / 动机 / killer 候选 / 上期复盘）。</p></div>
+    <div class="step"><b>1 · 素材归位</b><p>clips → <code>public/episodes/&lt;slug&gt;/clips/&lt;cls&gt;.mp4</code>（H.264 · yuv420p · 30fps）；bg → <code>.../bg/game.png</code>。<code>node scripts/prep.mjs &lt;slug&gt;</code> 量时长、抽静帧。</p></div>
+    <div class="step"><b>2 · 写脚本</b><p>给 agent：persona-guide + husky-guide + 输入包 + 旧 episode.ts → 产出 <code>episode.ts</code>（必含 hook/killer/score/next、三刀、六段）。</p></div>
+    <div class="step"><b>3 · 配音</b><p><code>node scripts/tts.mjs &lt;slug&gt; &lt;voice_id&gt;</code>（fish.audio）→ <code>timings.ts</code>：<code>node scripts/timings.mjs &lt;slug&gt;</code>。</p></div>
+    <div class="step"><b>4 · 校验 + 预览</b><p><code>assertEpisode</code> 启动即查；<code>npx remotion studio</code> 看 <code>ep-&lt;slug&gt;</code>。</p></div>
+    <div class="step"><b>5 · 渲染</b><p><code>npx remotion render ep-&lt;slug&gt; out/&lt;slug&gt;.mp4 --scale=1.3333333333333333 --codec=h264 --crf=18</code>；<code>npx remotion still cover-&lt;slug&gt; out/cover.png --scale=1.3333333333333333</code>。</p></div>
+    <div class="step"><b>6 · 发布 + 复盘</b><p>publish 四件套 → 发；48h 后看 3 秒留存 / 完播曲线 / 评论点名，填回下一期输入包。</p></div>
+  </div>
+
+  <h3 class="sub">目录结构</h3>
+<pre>husky-remotion/
+├─ src/
+│  ├─ theme.ts  types.ts  assertEpisode.ts  Episode.tsx  Cover.tsx  Root.tsx
+│  ├─ kit/     Clip, Puppet, Sub, BigText, Stamp, WeirdMeter, Backdrop, Voice, Sfx, CueCtx, lineWindows
+│  ├─ scenes/  OpeningHook, Reaction, Versus, Escalation, Steps, Final
+│  └─ episodes/&lt;slug&gt;/episode.ts、timings.ts
+├─ public/
+│  ├─ common/{puppet/{normal,think,angry,happy}.png, stickers/, sfx/, bgm/}
+│  └─ episodes/&lt;slug&gt;/{clips/, frames/, tts/, bg/}
+├─ scripts/  prep.mjs  tts.mjs  timings.mjs
+└─ out/</pre>
+</div></section>
+
+<section id="s13"><div class="wrap">
+  <span class="sec-tag">13 / CHECKLIST</span>
+  <h2 class="sec">发布前<span>12 条</span></h2>
+  <div class="dots">
+    <div class="dot"><b>1 · 钩子</b><span>开场 5 秒有「最离谱一帧 + 一句冲突」？标题两行 ≤12 字？</span></div>
+    <div class="dot"><b>2 · 三刀</b><span>拆规则 / 拆反应 / 拆后劲 都在？每刀配一句「哈士奇的问题」？</span></div>
+    <div class="dot"><b>3 · killer</b><span>≥2 句能单独截图的句子？</span></div>
+    <div class="dot"><b>4 · 狗视角</b><span>≥1 句狗视角吐槽？</span></div>
+    <div class="dot"><b>5 · 人设件</b><span>三爱好 / 两怕 / 两脾气，至少各露一个？</span></div>
+    <div class="dot"><b>6 · 点菜台</b><span>提了「评论区点名，哈士奇去吃」？</span></div>
+    <div class="dot"><b>7 · 成长线</b><span>「第 N 篇」/ 角标 NN/?? 更新了？</span></div>
+    <div class="dot"><b>8 · 字幕</b><span>每行 ≤26 字、单行显示、与 say 同文？</span></div>
+    <div class="dot"><b>9 · 反应链</b><span>好奇 → 上头 → 被坑 → 嘴硬 → 拆穿？</span></div>
+    <div class="dot"><b>10 · 道具</b><span>狗粮评分 / 档案卡 / 三问 出现？</span></div>
+    <div class="dot"><b>11 · 收尾</b><span>下期预告 + 评论区点名 + 自嘲？</span></div>
+    <div class="dot"><b>12 · 技术</b><span>hook/killer/score/next 齐；assertEpisode 通过；无黑屏；无截断；check 时长 = 语音</span></div>
+  </div>
+</div></section>
+
+<section id="s14"><div class="wrap">
+  <span class="sec-tag">14 / TOPIC LIGHTS</span>
+  <h2 class="sec">选题<span>三色灯</span></h2>
+  <table>
+    <thead><tr><th>灯</th><th>类型</th><th>处理</th><th>例</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag green">绿灯</span></td><td>荒诞可爱 / 反差 / 操作离谱 / 概念诡异但不引人生理不适</td><td>正常做；短切片+反应+吐槽</td><td>洗泥猪、掰筷子；下一期祛黑头</td></tr>
+      <tr><td><span class="tag yellow">黄灯</span></td><td>轻微恶心 / 身体部位但非特写 / 奇怪操作过程</td><td>只做“标题钩子+极短画面+全程吐槽”；画面裁切/遮挡/快速切走；不展示过程</td><td>祛黑头、挤痘、清洁类——首期避开</td></tr>
+      <tr><td><span class="tag red">红灯</span></td><td>生理特写 / 排泄 / 伤口 / 呕吐 / 性暗示 / 恐怖 jump scare / 长时间恶心过程</td><td>不做；不靠“猎奇”换流量</td><td>身体部位特写为卖点的游戏；恐怖惊吓主玩法</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">只挑「最怪的那一档」；普通小游戏做得再好也不碰。</p>
+</div></section>
+
+<section id="s15"><div class="wrap">
+  <span class="sec-tag">15 / INPUT PACK</span>
+  <h2 class="sec">每期<span>输入包</span></h2>
+  <p class="lead">输入决定输出。每期填这一页（<code>episode-input.md</code>），和 persona-guide、husky-guide 一起丢给 agent。</p>
+<pre># 第 NN 期 · {游戏名} · 输入包
+
+## 1. 游戏
+- 名称 / 作者 / 链接 / 免费 / 一局多久：
+- 一句话规则：
+- 它最怪的 3 个点：
+- 我玩下来的名场面（时间点）：
+
+## 2. 素材
+- V1：……（内容 + 时长）
+- V2：……
+- 可用 emo：normal / think / angry / happy
+- 时长上限：___ 秒
+
+## 3. 本期要打中
+- 观众动机：☐猎奇 ☐解压 ☐避坑
+- 目标情绪：
+- killer 候选（3 句）：
+  1.
+  2.
+  3.
+
+## 4. 上期复盘
+- 3 秒留存 / 完播 / 掉点在第几幕：
+- 这期要改的一件事：
+
+## 5. 不要重复的梗
+- 已用：……</pre>
+</div></section>
+
+<section id="s16"><div class="wrap">
+  <span class="sec-tag">16 / ERRATA</span>
+  <h2 class="sec">V2 → V3 <span>改了什么</span></h2>
+  <table>
+    <thead><tr><th>V2</th><th>V3</th></tr></thead>
+    <tbody>
+      <tr><td>自研 SCENEKIT / check_p5 / render-wc</td><td><b>Remotion</b>：<code>episode.ts</code> + <code>src/kit</code> + <code>src/scenes</code>；<code>assertEpisode</code></td></tr>
+      <tr><td>九色（红/青/粉/黄…）</td><td><b>色板 v2</b>：墨/米白/橙/蓝/红/灰；橙只给哈士奇</td></tr>
+      <tr><td>2560×1440 + 全画布录屏 + 底部字幕带 882</td><td>画布 1920×1080 → <code>--scale=1.3333333333333333</code>；录屏 0–940；字幕黑带 940–1080</td></tr>
+      <tr><td>字幕 36px 可换行</td><td><b>单行 nowrap</b>，48/42/36 自适应；一句 ≤26 字</td></tr>
+      <tr><td>total 手填、按字数分窗口</td><td><b>按语音算时长</b>；录屏 <code>rate</code> 快进不剪；<code>timings.ts</code></td></tr>
+      <tr><td>无背景 → 黑屏</td><td><b>Backdrop 永远垫底</b>（游戏截图 + 暗角）；无录屏即露背景</td></tr>
+      <tr><td>立绘静态</td><td>Puppet 靠 <b>TalkCtx</b>「说话抖动」；BigText spring 弹入 + pop</td></tr>
+      <tr><td>BGM 通铺</td><td>游戏原声为主 + whoosh/pop/ding；BGM 可选极低</td></tr>
+      <tr><td>—</td><td>新增 <b>hook / killer / score / next</b> 四字段（校验强制）</td></tr>
+      <tr><td>—</td><td>新增 <code>persona-guide.md</code>（三爱好/两怕/两脾气/点菜台/成长线）</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="s17"><div class="wrap">
+  <div class="landing">
+    <b>三条铁律</b>
+    <ol>
+      <li><b>风格来自重复</b>：口癖、道具、结构、色板，30 期不换。</li>
+      <li><b>只挑最怪的那一档游戏</b>：普通小游戏做得再好也不碰。</li>
+      <li><b>先保「玩的过程」，再保文案</b>：录屏完整 &gt; 文案好听。</li>
+    </ol>
+    <p class="muted" style="margin-top:12px">账号「哈士奇拆游」 · 栏目「拆游日记」 · 角标 <code>哈士奇拆游 · 日本怪游戏 NN/??</code></p>
+  </div>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    HUSKY STANDARD · <b>INK / PAPER / ORANGE / DENIM / RED</b> · V3 · 账号「哈士奇拆游」 · 栏目「拆游日记」 · 出镜「雌性哈士奇」 · 参数源 theme.ts · 引擎 Remotion · 校验 assertEpisode
+  </div>
+</footer>
+
+</body>
+</html>
