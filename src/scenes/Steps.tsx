@@ -4,13 +4,13 @@ import {
   useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import type {Scene, StepItem} from '../types';
-import {SlugCtx} from '../kit/Clip';
+import {ClipBox, SlugCtx} from '../kit/Clip';
 import {BigText} from '../kit/BigText';
 import {Puppet} from '../kit/Puppet';
 import {Sub} from '../kit/Sub';
 import {Sfx} from '../kit/Sfx';
 import {useCues} from '../kit/CueCtx';
-import {C, FONT, SHADOW, isLaidLayout} from '../theme';
+import {C, FONT, MOTION, SHADOW, isLaidLayout} from '../theme';
 
 const DELAY = 8;
 const STAGGER = 14;
@@ -31,6 +31,34 @@ export const Steps: React.FC<{scene: Scene}> = ({scene}) => {
 
   const live = items.reduce((at, _, i) => (frame >= appearAt(i) ? i : at), -1);
   const current = live >= 0 ? items[live] : undefined;
+
+  // 带录屏的规则幕：全景持续播放，规则沿右侧跟口播逐条出现。
+  const clip = scene.clips?.[0];
+  if (clip) {
+    return (
+      <AbsoluteFill>
+        <ClipBox clip={clip} from={0} holdTo={scene.total} />
+        <div style={{position: 'absolute', right: 56, top: 132, fontFamily: FONT,
+          fontWeight: 900, display: 'grid', gap: 18, justifyItems: 'end'}}>
+          <div style={{background: C.ink, color: C.paper, fontSize: 38,
+            padding: '8px 22px', boxShadow: SHADOW}}>第一刀 · 拆规则</div>
+          {items.map((item, i) => {
+            const progress = interpolate(frame - appearAt(i), [0, MOTION.chipPop.in + MOTION.chipPop.settle],
+              [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+            return (
+              <div key={i} style={{background: live === i ? C.orange : C.paper,
+                color: C.ink, fontSize: 52, padding: '12px 18px', boxShadow: SHADOW,
+                opacity: progress, transform: `translateX(${(1 - progress) * 70}px)`}}>
+                {item.text}
+              </div>
+            );
+          })}
+        </div>
+        <Puppet emo={scene.emo ?? 'think'} size={640} x={64} down={80} calm />
+        {subs.map((w) => <Sub key={w.line.id} text={w.line.text} from={w.from} to={w.to} />)}
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill>

@@ -18,7 +18,7 @@ export const OpeningHook: React.FC<{scene: Scene}> = ({scene}) => {
   const flashes = scene.flashes ?? [];
   const flashFrames = flashes.reduce((a, f) => a + f.frames, 0);
 
-  const lead = flashFrames + 45;                                   // 闪切完 → 1.5s 标题+数字 → 录屏
+  const lead = clip ? flashFrames + 45 : scene.total;                                   // 闪切完 → 1.5s 标题+数字 → 录屏
   const played = clip ? Math.max(1, Math.round(clip.frames / (clip.rate ?? 1))) : 0;
   const clipEnd = clip ? lead + played : lead;
   const subs = useCues(scene);

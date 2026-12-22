@@ -81,14 +81,13 @@ export const episode01: Episode = {
     {
       id: 's01-opening-v2',
       type: 'opening-hook',
-      total: 18 * 3 + 45 + 154, // 闪切 + 标题 + 完整 V1
+      total: 18 * 3 + 45, // 闪切和标题，口播结束后直接进入 V1
       emo: 'normal',
       flashes: [
         {cls: 'F3', frames: 18},
         {cls: 'F1', frames: 18},
         {cls: 'F2', frames: 18},
       ],
-      clips: [{key: 'hook0', cls: 'V1', frames: 154}],
       titles: ['最怕洗澡的狗', '给猪洗澡？'],
       lines: [
         {id: 1, text: '作为一只狗，叫我洗澡？先追上我。', say: '作为一只狗，叫我洗澡？先追上我。', tone: 'curious, amused'},
@@ -98,7 +97,8 @@ export const episode01: Episode = {
     {
       id: 's02-rule-v2',
       type: 'steps',
-      total: 135,
+      total: 154,
+      clips: [{key: 'hook0', cls: 'V1', frames: 154}],
       emo: 'think',
       steps: ['💦 水枪冲泥', '🐷 转一圈找死角'],
       lines: [
