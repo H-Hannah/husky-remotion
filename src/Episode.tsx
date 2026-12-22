@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
 import type {Episode as Ep, Scene} from './types';
+import {PigEffects} from './episodes/01-mudpig/PigEffects';
 import {Punchline} from './episodes/01-mudpig/Punchline';
 import {OpeningHook} from './scenes/OpeningHook';
 import {Reaction} from './scenes/Reaction';
@@ -38,14 +39,14 @@ const resolve = (ep: Ep) => {
   const F = 30;
   return ep.scenes.map((s) => {
     const voice =
-      6 +
+      (s.voiceStart ?? 6) +
       (s.lines ?? []).reduce(
         (a, l) => a + Math.round((ep.timings?.[`${s.id}-${l.id}`] ?? 0) * F) + 6,
         0,
       ) +
       12;
 
-    let total = Math.max(s.total ?? 0, voice, 60);
+    let total = Math.max(s.total ?? 0, voice + (s.listenFrames ?? 0), 60);
     const clips = s.clips ?? [];
     const clipFrames = clips.reduce((a, c) => a + c.frames, 0);
     const lined = clips.length > 0 && clips.every((c) => (c.forLines?.length ?? 0) > 0);
@@ -107,6 +108,7 @@ export const episodeFrames = (ep: Ep) =>
   resolve(ep).reduce((a, s) => a + s.total, 0);
 
 export const EpisodeComp: React.FC<{ep: Ep}> = ({ep}) => {
+  const pig = ep.slug === '01-mudpig';
   const scenes = resolve(ep);
 
   let cursor = 0;
@@ -116,19 +118,29 @@ export const EpisodeComp: React.FC<{ep: Ep}> = ({ep}) => {
     return {scene: s, from};
   });
 
+  // 旁白结束后留出三秒水声，彩蛋揭晓前让配乐停一拍。
+  const rests = plan.flatMap(({scene, from}) => {
+    const end = from + scene.total;
+    if (scene.listenFrames) return [[end - 12 - scene.listenFrames, end]];
+    if (scene.voiceStart) return [[from, from + scene.voiceStart]];
+    return [];
+  });
+  const music = (frame: number) => rests.reduce((gain, [start, end]) =>
+    Math.min(gain, Math.max(0, start - frame, frame - end) / 8), 1) * 0.055;
+
   return (
     <CueCtx.Provider value={{slug: ep.slug, timings: ep.timings}}>
       <SlugCtx.Provider value={ep.slug}>
         <AbsoluteFill style={{background: '#0A0A0A'}}>
-          {ep.bgm ? <Audio src={staticFile(ep.bgm)} loop volume={AUDIO.bgm} /> : null}
+          {ep.bgm ? <Audio src={staticFile(ep.bgm)} loop loopVolumeCurveBehavior="extend" volume={pig ? music : AUDIO.bgm} /> : null}
 
           {plan.map(({scene, from}, i) => {
-            const wins = lineWindows(scene.lines, scene.total, 6, 12, scene.id, ep.timings);
+            const wins = lineWindows(scene.lines, scene.total, scene.voiceStart ?? 6, 12, scene.id, ep.timings);
             return (
               <Sequence key={scene.id} from={from} durationInFrames={scene.total} name={scene.id}>
 
                 {/* 转场音效 */}
-                {i > 0 ? <Sfx src="common/sfx/whoosh.wav" at={0} volume={0.35} dur={20} /> : null}
+                {i > 0 && (!pig || scene.type === 'steps' || scene.type === 'versus') ? <Sfx src="common/sfx/whoosh.wav" at={0} volume={0.35} dur={20} /> : null}
 
                 {/* 品牌底：永远垫在最底层，只在 0–940 的舞台区，字幕条保持纯黑 */}
                 <Sequence
@@ -143,6 +155,7 @@ export const EpisodeComp: React.FC<{ep: Ep}> = ({ep}) => {
                   <Voice
                     key={`v-${scene.id}-${w.line.id}`}
                     src={ep.tts ? `episodes/${ep.slug}/tts/${scene.id}-${w.line.id}.mp3` : undefined}
+                    gain={pig ? 0.58 : AUDIO.voice}
                     at={w.from}
                     dur={w.to - w.from}
                   />
@@ -151,6 +164,7 @@ export const EpisodeComp: React.FC<{ep: Ep}> = ({ep}) => {
                 {/* 场景内容（Puppet 靠 TalkCtx 判断在不在说话） */}
                 <TalkCtx.Provider value={wins}>
                   <SceneSwitch scene={scene} />
+                  {pig && <PigEffects scene={scene} />}
                   {ep.slug === '01-mudpig' ? <Punchline id={scene.id} /> : null}
                 </TalkCtx.Provider>
 

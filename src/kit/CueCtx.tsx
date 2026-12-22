@@ -8,5 +8,5 @@ export const TalkCtx = createContext<Cue[]>([]);
 
 export const useCues = (scene: Scene) => {
   const {timings} = useContext(CueCtx);
-  return lineWindows(scene.lines, scene.total, 6, 12, scene.id, timings);
+  return lineWindows(scene.lines, scene.total, scene.voiceStart ?? 6, 12, scene.id, timings);
 };

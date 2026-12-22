@@ -1,5 +1,5 @@
 import React, {createContext, useContext} from 'react';
-import {Freeze, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Audio, Freeze, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Clip} from '../types';
 import {W, STAGE_H, AUDIO} from '../theme';
 
@@ -18,10 +18,14 @@ const ClipVideo: React.FC<{clip: Clip; played: number}> = ({clip, played}) => {
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: STAGE_H,
       background: '#000', overflow: 'hidden'}}>
+      {clip.waterTrack && <Sequence durationInFrames={played}>
+        <Audio src={staticFile(clip.waterTrack)} playbackRate={clip.rate ?? 1}
+          volume={(f) => Math.max(0, Math.min(1, f / 3, (played - f) / 3))} />
+      </Sequence>}
       <Freeze frame={played - 1} active={holding}>
         <OffthreadVideo
           src={staticFile(`episodes/${slug}/clips/${clip.cls}.mp4`)}
-          muted={false}
+          muted={Boolean(clip.waterTrack)}
           volume={AUDIO.game}
           useWebAudioApi={false}
           playbackRate={clip.rate ?? 1}

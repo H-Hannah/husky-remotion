@@ -88,7 +88,7 @@ export const Versus: React.FC<{scene: Scene}> = ({scene}) => {
         position: 'absolute', left: 520, top: 28,
         fontFamily: FONT, fontWeight: 900, fontSize: 28, letterSpacing: '0.1em',
         color: C.paper, background: C.denim, padding: '6px 14px', boxShadow: SHADOW,
-      }}>反差对照</div>
+      }}>{v.simultaneous ? '第二刀 · 为什么停不下来？' : '反差对照'}</div>
 
       <Figure
         img={v.left.img} label={v.left.label} wide={v.simultaneous} cx={v.simultaneous ? 536 : 520} color={C.denim}

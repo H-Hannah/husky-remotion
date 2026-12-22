@@ -1,7 +1,7 @@
 export type Emo = 'normal' | 'think' | 'angry' | 'happy';
 export type Face = Emo | 'question' | 'disdain' | 'shock' | 'cry' | 'smug' | 'meltdown';
 export type SceneType = 'opening-hook' | 'reaction' | 'versus' | 'escalation' | 'steps' | 'final'  | 'card' | 'evidence';
-export type Flash = {cls: string; frames: number};
+export type Flash = {image?: string; cls: string; frames: number};
 
 export type CardData = {
   name: string;      // 游戏名
@@ -46,7 +46,9 @@ export type StepItem = {
 
 export type ClipMark = {at: number; name: string}; // at = 录屏里第几秒换成这一关
 
-export type Clip = { key: string; cls: string; frames: number; rate?: number; range?: [number, number];
+export type Clip = {
+  waterTrack?: string;
+  key: string; cls: string; frames: number; rate?: number; range?: [number, number];
   zoom?: number;        // 画面放大倍数（1 = 不放大）
   zoomOrigin?: string;  // 放大中心，默认 '50% 55%'
   marks?: ClipMark[];
@@ -71,6 +73,8 @@ export type Line = {
 };
 
 export type Scene = {
+  listenFrames?: number;
+  voiceStart?: number;
   id: string;
   type: SceneType;
   total: number;
@@ -89,6 +93,7 @@ export type Scene = {
   bigtextUntilLine?: number;
   bigtexts?: string[];
   closingHeroLine?: number; // 结尾反转跟哪句口播入场
+  barkVolume?: number;
   stamp?: string;
   emo?: Emo;
   weirdMeter?: number;

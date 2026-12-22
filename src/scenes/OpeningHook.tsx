@@ -1,5 +1,5 @@
 import React, {useContext} from 'react';
-import {AbsoluteFill, Sequence, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, Sequence, interpolate, useCurrentFrame} from 'remotion';
 import type {Clip, Scene} from '../types';
 import {ClipBox, SlugCtx} from '../kit/Clip';
 import {BigText} from '../kit/BigText';
@@ -9,7 +9,7 @@ import {Sub} from '../kit/Sub';
 import {Puppet} from '../kit/Puppet';
 import {Sfx} from '../kit/Sfx';
 import {useCues} from '../kit/CueCtx';
-import {isLaidLayout} from '../theme';
+import {STAGE_H, isLaidLayout} from '../theme';
 
 export const OpeningHook: React.FC<{scene: Scene}> = ({scene}) => {
   const frame = useCurrentFrame();
@@ -36,7 +36,12 @@ export const OpeningHook: React.FC<{scene: Scene}> = ({scene}) => {
         acc += f.frames;
         return (
           <Sequence key={i} from={from} durationInFrames={f.frames}>
-            <ClipBox clip={{key: `fl${i}`, cls: f.cls, frames: f.frames, rate: 1} as Clip} from={0} />
+            {f.image ? (
+              <div style={{height:STAGE_H, overflow:'hidden'}}>
+                <Img src={staticFile(f.image)} style={{width:'100%', transformOrigin:'47% 45%',
+                  transform:`scale(${2.65 - (frame - from) / 60})`}} />
+              </div>
+            ) : <ClipBox clip={{key: `fl${i}`, cls: f.cls, frames: f.frames, rate: 1} as Clip} from={0} />}
             <Sfx src="common/sfx/whoosh.wav" at={0} volume={0.35} dur={20} />
           </Sequence>
         );

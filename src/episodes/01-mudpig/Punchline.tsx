@@ -41,11 +41,13 @@ export const Punchline: React.FC<{id: string}> = ({id}) => {
       <div style={{position:'absolute', left:52, top:68, fontFamily:FONT, fontWeight:900,
         background:C.paper, color:C.ink, padding:'12px 20px', boxShadow:SHADOW, transform:'rotate(-3deg)'}}>
         <div style={{letterSpacing:5, fontSize:30, borderBottom:`4px solid ${C.ink}`}}>{beat.label}</div>
-        <div style={{fontSize:42}}>{index ? '✓ 蹄缝通过' : beat.lines[0]}</div>
-        {index > 0 && <div style={{fontSize:42, color:C.red}}>× {beat.lines[1]}</div>}
-        {index === 2 && <div style={{position:'absolute', left:162, top:89, padding:'2px 14px',
-          fontSize:40, whiteSpace:'nowrap', background:C.red, color:C.paper,
-          transform:`rotate(8deg) scale(${scale})`}}>{beat.lines[2]}</div>}
+        <div style={{fontSize:34}}>✓ 猪头、猪背</div>
+        {index > 0 && <div style={{fontSize:34}}>✓ 蹄缝通过</div>}
+        {frame >= cues[1].from + 12 && <div style={{fontSize:34, color:C.red}}>× 耳后漏洗</div>}
+        {index === 2 && <div style={{fontSize:32}}>× 测试员精神状态</div>}
+        {index === 2 && age >= 13 && <div style={{position:'absolute', left:224, top:75, padding:'2px 14px',
+          fontSize:44, whiteSpace:'nowrap', background:C.red, color:C.paper,
+          transform:`rotate(8deg) scale(${interpolate(age,[13,18],[MOTION.stamp.fromScale,1],{extrapolateRight:'clamp'})})`}}>打回重洗</div>}
       </div>
     );
   }

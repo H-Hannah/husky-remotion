@@ -39,7 +39,7 @@ const ClosingBeat: React.FC<{
   const kFrom = nextLine?.from ?? second;
   const reveal = subs.find((w) => w.line.id === heroLine);
   const hFrom = reveal?.from ?? kFrom + 8;
-  const pFrom = reveal ? reveal.to : pawLine?.from ?? Math.max(hFrom + 16, (nextLine?.to ?? second) + 4);
+  const pFrom = reveal ? Math.min(reveal.to, reveal.from + 18) : pawLine?.from ?? Math.max(hFrom + 16, (nextLine?.to ?? second) + 4);
   const typeSpeed = 2;
   const typeFrames = chars.length * typeSpeed;
   const rawTyped = Math.floor((frame - pFrom) / typeSpeed);
@@ -132,7 +132,7 @@ export const Final: React.FC<{scene: Scene}> = ({scene}) => {
       ) : null}
       {/* 狗叫始终挂树，用 Sequence 控时，避免条件卸载 */}
       {scene.score ? (
-        <Sfx src="common/bgm/dog-barking-twice.mp3" at={scoreFrom} volume={0.85} dur={50} />
+        <Sfx src="common/bgm/dog-barking-twice.mp3" at={scoreFrom} volume={scene.barkVolume ?? 0.85} dur={50} />
       ) : null}
       {cheer ? (
         <div style={{

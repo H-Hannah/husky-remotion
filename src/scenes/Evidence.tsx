@@ -151,8 +151,10 @@ export const Evidence: React.FC<{scene: Scene}> = ({scene}) => {
       ) : null}
 
       <div style={{
-        position: 'absolute', left: 540, top: hasFacts ? 176 : 116, width: 1320, height: hasFacts ? 670 : 730,
-        transform: 'rotate(-1.5deg)', transformOrigin: '50% 50%',
+        position: 'absolute', left: 540, top: hasFacts ? 176 : scene.voiceStart ? 146 : 116, width: 1320, height: hasFacts ? 670 : scene.voiceStart ? 690 : 730,
+        transform: scene.voiceStart
+          ? `rotate(-1.5deg) scale(${interpolate(frame,[0,12,32,48],[0.9,1,1.06,1],{extrapolateRight:'clamp'})})`
+          : 'rotate(-1.5deg)', transformOrigin: '50% 50%',
         border: `6px solid ${C.paper}`, boxShadow: '14px 14px 0 #000',
         overflow: 'hidden', background: C.ink,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -160,9 +162,9 @@ export const Evidence: React.FC<{scene: Scene}> = ({scene}) => {
         <div style={{position: 'relative', height: '100%', aspectRatio: e.ratio ?? '2560 / 1800'}}>
           <Img src={staticFile(e.img)}
             style={{width: '100%', height: '100%', objectFit: 'contain', objectPosition: e.pos ?? 'center'}} />
-          {marks.map((m) => {
+          {marks.map((m, i) => {
             const win = subs.find((w) => w.line.id === m.line) ?? subs[0];
-            const from = win?.from ?? 6;
+            const from = scene.voiceStart ? 10 + i * 6 : win?.from ?? 6;
             return (
               <ShotMark
                 key={`${m.line}-${m.box.join('-')}`}

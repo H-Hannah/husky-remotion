@@ -19,7 +19,7 @@ npx remotion still cover-<slug> out/cover-<slug>.png --scale=1.3333333333333333
 
 ## 在制 · 第 03 期《洗泥猪》
 
-保留原目录 `01-mudpig`。旧项目祛黑头也使用过 03，渲染请认准合成 ID。录屏、截图和公共素材已纳入 Git 的 `public/`，包含 `episodes/01-mudpig/shots/{before,after,iloveu}.jpg`。第 04 幕沿用旧录音，其余 28 句使用 `-v4` 文件名，配音脚本会跳过已有文件。当前时间为草剪估值。
+保留原目录 `01-mudpig`。旧项目祛黑头也使用过 03，渲染请认准合成 ID。录屏、截图和公共素材已纳入 Git 的 `public/`，包含 `episodes/01-mudpig/shots/{before,after,iloveu}.jpg`。第 10、11、13、14 幕使用 `-v5`（9 句），前面 18 句沿用旧录音，配音脚本会跳过已有文件。当前时间为草剪估值。
 
 ### 无旁白预览
 
@@ -33,7 +33,7 @@ npx remotion render preview-01-mudpig out/03-mudpig-preview.mp4 --scale=0.5 --cr
 
 首次配音时，在项目根目录执行 `cp -n .env.example .env`（macOS / Linux），或在 Cursor 中复制模板并命名为 `.env`。已有文件请保留。填写 Fish Audio 的 `FISH_API_KEY` 和之前使用的音色 ID `FISH_VOICE_ID`，可选的 `FISH_MODEL` 可以留空。Git 会忽略 `.env`。
 
-设置 Fish 环境变量并安装 ffprobe 后，从根目录执行以下步骤。确认 29 条新版口播全部生成后再重算句窗，避免覆盖草剪估值。
+设置 Fish 环境变量并安装 ffprobe 后，从根目录执行以下步骤。确认 27 条新版口播全部生成后再重算句窗，避免覆盖草剪估值。
 
 ```bash
 node --env-file=.env scripts/tts.mjs 01-mudpig
