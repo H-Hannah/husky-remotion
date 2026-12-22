@@ -1,0 +1,9 @@
+{
+    "schema_version": 1,
+    "sounds": [
+      {"id": "whoosh", "file": "common/sfx/whoosh.wav", "duration_ms": 340, "default_gain": 0.35, "use_for": "每幕切换一次"},
+      {"id": "pop",    "file": "common/sfx/pop.wav",    "duration_ms": 140, "default_gain": 0.30, "use_for": "BigText 弹出"},
+      {"id": "ding",   "file": "common/sfx/ding.wav",   "duration_ms": 420, "default_gain": 0.40, "use_for": "Stamp 落定 / 狗粮评分"}
+    ],
+    "note": "成片 -18.0 LUFS；同刻 ≤1 个音效；音效不叠口播"
+  }

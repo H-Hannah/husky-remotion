@@ -15,9 +15,9 @@ coverage/
 
 # Render temp / large outputs
 # 按需取消注释：
-# public/episodes/02-wariwari
-# public/episodes/03-hanakakusen
-public/
+public/episodes/02-wariwari
+public/episodes/03-hanakakusen
+# public/
 # renders/
 # output/
 # *.mp4
