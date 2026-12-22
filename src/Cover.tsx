@@ -74,6 +74,8 @@ export const Cover: React.FC<{ep: Episode}> = ({ep}) => {
         color: C.paper, whiteSpace: 'nowrap', overflow: 'hidden'}}>
         <Img src={staticFile(cv.bg)} style={{position: 'absolute', width: cv.bgWidth,
           left: cv.bgLeft, top: cv.bgTop}} />
+        <div style={{position: 'absolute', inset: 0, background: C.paper,
+          clipPath: 'polygon(57.3% 0, 100% 0, 100% 100%, 49.3% 100%)'}} />
         <div style={{position: 'absolute', inset: 0, background: C.ink,
           clipPath: 'polygon(58% 0, 100% 0, 100% 100%, 50% 100%)'}} />
         <div style={{position: 'absolute', left: 50, top: 48, background: C.ink,
@@ -81,19 +83,32 @@ export const Cover: React.FC<{ep: Episode}> = ({ep}) => {
           {ep.series} <span style={{color: C.orange}}> / {archiveNo}</span>
         </div>
         <Img src={staticFile(facePath(portrait, Boolean(cv.act)))} style={{
-          position: 'absolute', height: 820, left: -75, bottom: -285,
+          position: 'absolute', height: 894, left: -58, bottom: -310,
           transform: 'rotate(12deg)', filter: `drop-shadow(10px 5px 0 ${C.paper}) drop-shadow(4px 8px 0 ${C.ink})`,
         }} />
-        <svg viewBox="0 0 150 106" style={{position:'absolute', left:36, top:403, width:148}}
+        <svg viewBox="0 0 150 106" style={{position:'absolute', left:48, top:350, width:148}}
           stroke={C.ink} strokeWidth={6} strokeLinejoin="round" fill={C.orange}>
           <path d="M75 91L7 67L21 45Z M93 79L50 13L80 5Z M115 72L114 18L138 25Z"/>
         </svg>
-        <div style={{position: 'absolute', top: 190, left: 1080, width: 680,
+        {/* 水花沿着水枪方向越过分栏，留出猪脸和标题的轮廓。 */}
+        <svg viewBox="0 0 200 200" style={{position:'absolute', left:897, top:748, width:192}}
+          fill={C.paper} stroke={C.ink} strokeWidth={5} strokeLinejoin="round">
+          <path d="M106 121 Q25 102 22 70 C20 37 64 40 106 121Z"/>
+          <path d="M119 106 Q80 21 115 13 C154 9 130 77 119 106Z"/>
+          <path d="M98 138 Q27 167 26 141 C24 117 66 124 98 138Z"/>
+          <circle cx={60} cy={25} r={11}/>
+        </svg>
+        <div style={{position: 'absolute', top: 164, left: 1076, width: 680,
           textAlign: 'center', transform: 'rotate(-5deg)', lineHeight: 1}}>
-          <div style={{fontSize: 78, letterSpacing: 7}}>{premise}</div>
-          <div style={{fontSize: 310, margin: '46px 0 54px', WebkitTextStroke: `8px ${C.paper}`}}>{hero}</div>
+          <div style={{fontSize: 78, letterSpacing: 6, WebkitTextStroke: `2px ${C.paper}`}}>{premise}</div>
+          <svg viewBox="0 0 530 34" style={{display:'block', width:530, margin:'14px auto 24px'}}>
+            <path d="M0 22 Q212 -5 530 17 Q308 12 24 33Z" fill={C.orange}/>
+          </svg>
+          <div style={{fontSize: 308, marginBottom: 62, WebkitTextStroke: `8px ${C.paper}`,
+            textShadow: `0 15px 0 ${C.black}`}}>{hero}</div>
           <div style={{display: 'inline-block', color: C.ink, background: C.orange,
-            fontSize: 142, padding: '16px 0 29px 30px', WebkitTextStroke: `4px ${C.ink}`}}>{tail}</div>
+            transform:'rotate(3deg)', boxShadow:`12px 14px 0 ${C.black}`,
+            fontSize: 148, padding: '20px 0 30px 32px', WebkitTextStroke: `4px ${C.ink}`}}>{tail}</div>
         </div>
         <BrandCorner />
       </AbsoluteFill>
