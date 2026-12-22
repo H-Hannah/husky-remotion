@@ -1,4 +1,5 @@
 # 哈士奇拆游 · 人设与编导手册 v2
+第 04 期起优先参考 [最新运营背景](operations.md) 和 [A/C 双形态](ip-concepts.md)。
 
 > 每期写脚本前先读这份；和 `husky-guide.html`（视觉/工程规范）配套使用。
 

@@ -1,4 +1,5 @@
 # 哈士奇拆游 · agent 工作约定（入口）
+运营与人设更新见 docs/operations.md 和 docs/ip-concepts.md，优先于旧版设定。
 
 第 04 期起先按 docs/topics.md 登记评分，执行 `node scripts/topics.mjs <slug>`。未评完或低于 85 分不得试玩、录制、写稿或制作。
 
