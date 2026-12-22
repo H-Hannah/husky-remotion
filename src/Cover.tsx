@@ -1,6 +1,7 @@
 // Cover.tsx
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {facePath, roles} from './kit/acting';
 import type {Episode} from './types';
 import {C, FONT, SHADOW, SP, isLaidLayout} from './theme';
 
@@ -67,6 +68,7 @@ export const Cover: React.FC<{ep: Episode}> = ({ep}) => {
   const deed = cv.deed ?? cv.titleLines[1];
   const archiveNo = cv.archiveNo ?? ep.episode;
   if (cv.layout === 'closeup' && cv.bg) {
+    const portrait = cv.act ? roles[cv.act][0] : cv.puppet;
     return (
       <AbsoluteFill style={{background: C.ink, fontFamily: FONT, fontWeight: 900,
         color: C.paper, whiteSpace: 'nowrap', overflow: 'hidden'}}>
@@ -78,10 +80,14 @@ export const Cover: React.FC<{ep: Episode}> = ({ep}) => {
           fontSize: 42, padding: '5px 22px 9px', letterSpacing: 3}}>
           {ep.series} <span style={{color: C.orange}}> / {archiveNo}</span>
         </div>
-        <Img src={staticFile(`common/puppet/${cv.puppet}.png`)} style={{
-          position: 'absolute', height: 670, left: -16, bottom: -213,
-          transform: 'rotate(9deg)', filter: `drop-shadow(9px 4px 0 ${C.paper})`,
+        <Img src={staticFile(facePath(portrait, Boolean(cv.act)))} style={{
+          position: 'absolute', height: 820, left: -75, bottom: -285,
+          transform: 'rotate(12deg)', filter: `drop-shadow(10px 5px 0 ${C.paper}) drop-shadow(4px 8px 0 ${C.ink})`,
         }} />
+        <svg viewBox="0 0 150 106" style={{position:'absolute', left:36, top:403, width:148}}
+          stroke={C.ink} strokeWidth={6} strokeLinejoin="round" fill={C.orange}>
+          <path d="M75 91L7 67L21 45Z M93 79L50 13L80 5Z M115 72L114 18L138 25Z"/>
+        </svg>
         <div style={{position: 'absolute', top: 190, left: 1080, width: 680,
           textAlign: 'center', transform: 'rotate(-5deg)', lineHeight: 1}}>
           <div style={{fontSize: 78, letterSpacing: 7}}>{premise}</div>

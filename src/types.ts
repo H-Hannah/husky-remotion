@@ -64,6 +64,7 @@ export type Line = {
   say?: string;
   tone?: string;
   face?: Face;             // 这句口播时的表情；不写就用幕上的 emo
+  act?: import('./kit/acting').Act;
   audio?: string;          // 可选：单句指定配音路径（一般不用，靠 tts 开关自动拼）
   board?: string;          // 这句口播时放大的关键词
   sticker?: string;        // 关键词旁边的贴画
@@ -111,6 +112,7 @@ export type Scene = {
 
 export type CoverSpec = {
   layout?: 'closeup';
+  act?: import('./kit/acting').Act;
   titleLines: [string, string];
   promise: string;
   badge: string;

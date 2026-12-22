@@ -33,6 +33,7 @@
 | 封面规范 | `docs/cover-spec.md` |
 | 视觉标准（给人看） | `docs/husky-guide.html` |
 | 人设 / 编导 | `docs/persona-guide.md` |
+| 角色表演 / 逐句 act / 表情包导出 | `docs/husky-acting.md` |
 | 每期输入包 | `docs/episode-input.md` |
 | 本期数据 | `src/episodes/<slug>/episode.ts` + `timings.ts` |
 | 组件 | `src/kit/*`（Clip/Puppet/Sub/BigText/Stamp/WeirdMeter/Backdrop/Voice/Sfx/CueCtx/lineWindows） |

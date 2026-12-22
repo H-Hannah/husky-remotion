@@ -33,19 +33,19 @@ const PopIn: React.FC<{
 };
 
 const Figure: React.FC<{
-  img: string; label: string; cx: number; color: string; from: number; hot: boolean; sfx?: boolean;
-}> = ({img, label, cx, color, from, hot, sfx}) => (
-  <PopIn from={from} sfx={sfx} style={{position: 'absolute', left: cx, top: 120, width: 560, transform: 'translateX(-50%)', transformOrigin: 'center top'}}>
+  img: string; label: string; cx: number; color: string; from: number; hot: boolean; sfx?: boolean; wide?: boolean;
+}> = ({img, label, cx, color, from, hot, sfx, wide}) => (
+  <PopIn from={from} sfx={sfx} style={{position: 'absolute', left: cx, top: 120, width: wide ? 704 : 560, transform: 'translateX(-50%)', transformOrigin: 'center top'}}>
     <div style={{
       textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 40,
-      color: hot ? C.paper : color,
+      color: hot || wide ? C.paper : color,
       background: hot ? color : C.ink,
       border: `5px solid ${color}`,
       padding: '6px 18px', margin: '0 auto 12px',
       display: 'inline-block', boxShadow: SHADOW,
     }}>{label}</div>
     <Img src={staticFile(img)} style={{
-      width: 560, height: 340, objectFit: 'cover', display: 'block',
+      width: wide ? 704 : 560, height: wide ? 404 : 340, objectFit: 'cover', display: 'block',
       border: `6px solid ${color}`, boxShadow: hot ? `10px 10px 0 ${color}` : '10px 10px 0 #000',
     }} />
   </PopIn>
@@ -91,11 +91,11 @@ export const Versus: React.FC<{scene: Scene}> = ({scene}) => {
       }}>反差对照</div>
 
       <Figure
-        img={v.left.img} label={v.left.label} cx={520} color={C.denim}
+        img={v.left.img} label={v.left.label} wide={v.simultaneous} cx={v.simultaneous ? 536 : 520} color={C.denim}
         from={t1} hot={live === 1}
       />
       <Figure
-        img={v.right.img} label={v.right.label} cx={1380} color={C.red}
+        img={v.right.img} label={v.right.label} wide={v.simultaneous} cx={1380} color={C.red}
         from={v.simultaneous ? t1 : t2} sfx={!v.simultaneous} hot={live >= 2}
       />
 
@@ -114,16 +114,16 @@ export const Versus: React.FC<{scene: Scene}> = ({scene}) => {
 
       <BigText
         text={v.result}
-        cx={960} cy={640} size={88} color={C.red} hard={laid}
+        cx={960} cy={v.simultaneous ? 720 : 640} size={88} color={v.simultaneous ? C.paper : C.red} hard={laid}
         from={t3} to={scene.total - 8}
       />
 
       <Puppet
         emo={scene.emo ?? 'think'}
         enter="none"
-        size={laid ? 560 : 420}
+        size={v.simultaneous ? 394 : laid ? 560 : 420}
         x={laid ? 40 : 20}
-        down={laid ? 100 : 160}
+        down={v.simultaneous ? 142 : laid ? 100 : 160}
       />
 
       {subs.map((w) => <Sub key={w.line.id} text={w.line.text} from={w.from} to={w.to} />)}

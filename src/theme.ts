@@ -17,6 +17,7 @@ export const FONT = '"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft 
 
 /** 动效参数唯一源（改手感只改这里） */
 export const MOTION = {
+  acting: {keys: [0, 5, 10, 16, 29, 39], strength: [0, 1, 0.65, 0.85, 0.78, 0]},
   subPop: {frames: 3, y0: 8},
   chipPop: {in: 4, settle: 3, over: 1.08},
   punchCam: {in: 5, hold: 12, out: 6, to: 1.08},

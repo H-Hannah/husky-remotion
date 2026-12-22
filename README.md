@@ -46,3 +46,7 @@ npx remotion studio
 ```bash
 npx remotion render ep-01-mudpig out/03-mudpig.mp4 --scale=1.3333333333333333 --codec=h264 --crf=18
 ```
+
+## 角色表演
+
+见[哈士奇表演与表情包](docs/husky-acting.md)。在 Studio 选择 `husky-stickers`，运行 `node scripts/stickers.mjs` 导出透明 PNG 和循环 WebP。

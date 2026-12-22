@@ -68,6 +68,7 @@ export const episode01: Episode = {
     badge: '哈士奇拆游 · 日本怪游戏 03',
     progress: '03',
     puppet: 'happy',
+    act: 'gasp',
     premise: '怕洗澡的狗',
     hero: '洗猪',
     tail: '上头了！',
@@ -96,7 +97,7 @@ export const episode01: Episode = {
       titles: ['最怕洗澡的狗', '给猪洗澡？'],
       lines: [
         {id: 1, text: '作为一只狗，叫我洗澡？先追上我。', say: '作为一只狗，叫我洗澡？先追上我。', tone: 'curious, amused'},
-        {id: 2, text: '给猪洗澡？枪给我！', say: '给猪洗澡？枪给我！', tone: 'deadpan'},
+        {id: 2, text: '给猪洗澡？枪给我！', say: '给猪洗澡？枪给我！', tone: 'deadpan', act: 'cheer'},
       ],
     },
     {
@@ -118,8 +119,8 @@ export const episode01: Episode = {
       clips: [V2],
       emo: 'normal',
       lines: [
-        {id: 1, text: '我就冲两下。', say: '我就冲两下。', tone: 'curious'},
-        {id: 2, text: '诶？你是粉的？', say: '诶？你是粉的？', tone: 'amused', board: '🐽 原皮解锁'},
+        {id: 1, text: '我就冲两下。', say: '我就冲两下。', tone: 'curious', act: 'proud'},
+        {id: 2, text: '诶？你是粉的？', say: '诶？你是粉的？', tone: 'amused', board: '🐽 原皮解锁', act: 'gasp'},
       ],
     },
     {
@@ -129,7 +130,7 @@ export const episode01: Episode = {
       clips: [V3],
       emo: 'think',
       lines: [
-        {id: 1, text: '这位客人，您倒也不用这么配合。', say: '这位客人，您倒也不用这么配合。', tone: 'deadpan', board: '🙈 非礼勿视'},
+        {id: 1, text: '这位客人，您倒也不用这么配合。', say: '这位客人，您倒也不用这么配合。', tone: 'deadpan', board: '🙈 非礼勿视', act: 'doubt'},
       ],
     },
     {
@@ -139,8 +140,8 @@ export const episode01: Episode = {
       clips: [V4],
       emo: 'normal',
       lines: [
-        {id: 1, text: '到点，关电脑！', say: '到点，关电脑！', tone: 'deadpan'},
-        {id: 2, text: '叮！老板问，在吗？', say: '叮！老板问，在吗？', tone: 'teasing'},
+        {id: 1, text: '到点，关电脑！', say: '到点，关电脑！', tone: 'deadpan', act: 'cheer'},
+        {id: 2, text: '叮！老板问，在吗？', say: '叮！老板问，在吗？', tone: 'teasing', act: 'panic'},
       ],
     },
     {
@@ -151,7 +152,7 @@ export const episode01: Episode = {
       emo: 'happy',
       lines: [
         {id: 1, text: '闭眼！水进眼睛了！', say: '闭眼！水进眼睛了！', tone: 'amused'},
-        {id: 2, text: '完了，我怎么跟我妈一个腔？', say: '完了，我怎么跟我妈一个腔？', tone: 'challenging, amused'},
+        {id: 2, text: '完了，我怎么跟我妈一个腔？', say: '完了，我怎么跟我妈一个腔？', tone: 'challenging, amused', act: 'doubt'},
       ],
     },
     {
@@ -162,7 +163,7 @@ export const episode01: Episode = {
       emo: 'normal',
       lines: [
         {id: 1, text: '水槽里俩碗，泡了一天。', say: '水槽里俩碗，泡了一天。', tone: 'deadpan'},
-        {id: 2, text: '这猪多一粒泥我都忍不了。', say: '这猪多一粒泥我都忍不了。', tone: 'amused'},
+        {id: 2, text: '这猪多一粒泥我都忍不了。', say: '这猪多一粒泥我都忍不了。', tone: 'amused', act: 'rage'},
       ],
     },
     {
@@ -174,7 +175,7 @@ export const episode01: Episode = {
       stamp: '死角排查',
       emo: 'think',
       lines: [
-        {id: 1, text: '等一下，翻过来。', say: '等一下，翻过来。', tone: 'curious'},
+        {id: 1, text: '等一下，翻过来。', say: '等一下，翻过来。', tone: 'curious', act: 'inspect'},
         {id: 2, text: '跟我家床底下一样，外头可干净了。', say: '跟我家床底下一样，外头可干净了。', tone: 'deadpan'},
       ],
     },
@@ -186,8 +187,8 @@ export const episode01: Episode = {
       emo: 'angry',
       lines: [
         {id: 1, text: '干了六年测试，职业病犯了。', say: '干了六年测试，职业病犯了。', tone: 'deadpan'},
-        {id: 2, text: '蹄缝，过。耳朵后面……', say: '蹄缝，过。耳朵后面……', tone: 'teasing'},
-        {id: 3, text: '是谁提的加班？哦，我自己。', say: '是谁提的加班？哦，我自己。', tone: 'proud, amused'},
+        {id: 2, text: '蹄缝，过。耳朵后面……', say: '蹄缝，过。耳朵后面……', tone: 'teasing', act: 'inspect'},
+        {id: 3, text: '是谁提的加班？哦，我自己。', say: '是谁提的加班？哦，我自己。', tone: 'proud, amused', act: 'tears'},
       ],
     },
     {
@@ -204,7 +205,7 @@ export const episode01: Episode = {
       lines: [
         {id: 1, text: '左边是接单照。', say: '左边是接单照。', tone: 'proud'},
         {id: 2, text: '右边是交付照。', say: '右边是交付照。', tone: 'amused'},
-        {id: 3, text: '同一头猪，没掉包。', say: '同一头猪，没掉包。', tone: 'amused'},
+        {id: 3, text: '同一头猪，没掉包。', say: '同一头猪，没掉包。', tone: 'amused', act: 'proud'},
       ],
     },
     {
@@ -237,7 +238,7 @@ export const episode01: Episode = {
       },
       lines: [
         {id: 1, text: '你看我洗出了啥？', say: '你看我洗出了啥？', tone: 'deadpan'},
-        {id: 2, text: '完了，洗出感情了。', say: '完了，洗出感情了。', tone: 'amused'},
+        {id: 2, text: '完了，洗出感情了。', say: '完了，洗出感情了。', tone: 'amused', act: 'blush'},
       ],
     },
     {
@@ -251,9 +252,9 @@ export const episode01: Episode = {
       emo: 'happy',
       lines: [
         {id: 1, text: '四根狗粮。猪洗完了。', say: '四根狗粮。猪洗完了。', tone: 'proud, amused'},
-        {id: 2, text: '我妈问，那你呢？', say: '我妈问，那你呢？', tone: 'amused'},
+        {id: 2, text: '我妈问，那你呢？', say: '我妈问，那你呢？', tone: 'amused', act: 'gasp'},
         {id: 3, text: '我？马上洗！', say: '我？马上洗！', tone: 'curious'},
-        {id: 4, text: '等我再刷一条。', say: '等我再刷一条。', tone: 'excited'},
+        {id: 4, text: '等我再刷一条。', say: '等我再刷一条。', tone: 'excited', act: 'again'},
       ],
     },
   ],

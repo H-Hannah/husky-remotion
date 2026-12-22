@@ -2,6 +2,7 @@ import React, {useContext} from 'react';
 import {Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Emo} from '../types';
 import {TalkCtx} from './CueCtx';
+import {Accent, facePath, pose, poseMouth, roles} from './acting';
 import {MOTION} from '../theme';
 
 const K = MOTION.puppet;
@@ -27,7 +28,11 @@ export const Puppet: React.FC<{
   const withMouth = mouth;
   const phase = Math.sin((frame / K.mouthStep) * Math.PI);
   const open = withMouth && talking && phase > 0;
-  const src = `common/puppet/${emo}${open ? '-open' : ''}.png`;
+  const cue = cues.reduce<(typeof cues)[number] | undefined>((prev, w) => frame >= w.from ? w : prev, undefined);
+  const act = cue?.line.act;
+  const age = frame - (cue?.from ?? 0);
+  const face = act ? roles[act][0] : cue?.line.face ?? emo;
+  const src = facePath(face, poseMouth(face, open));
 
   // 入场
   const t = frame - enterAt;
@@ -49,9 +54,9 @@ export const Puppet: React.FC<{
   // 情绪微动
   let tilt = sway;
   let jx = 0;
-  if (emo === 'think') tilt += K.thinkTiltDeg;
-  if (emo === 'angry') jx = (hash01(Math.floor(frame / 2) + 17) - 0.5) * 2 * K.angryJitterPx;
-  if (emo === 'happy') tilt += Math.sin((frame / K.bouncePeriod) * Math.PI) * K.bounceDeg;
+  if (face === 'think') tilt += K.thinkTiltDeg;
+  if (face === 'angry') jx = (hash01(Math.floor(frame / 2) + 17) - 0.5) * 2 * K.angryJitterPx;
+  if (face === 'happy') tilt += Math.sin((frame / K.bouncePeriod) * Math.PI) * K.bounceDeg;
 
   const common = {
     position: 'absolute' as const,
@@ -60,7 +65,7 @@ export const Puppet: React.FC<{
     objectFit: 'contain' as const,
     objectPosition: 'center bottom',
     transformOrigin: '50% 100%',
-    transform: hold ? base : `${base} translateX(${jx}px) translateY(${bob}px) rotate(${tilt}deg)`,
+    transform: act ? pose(act, age, size) : hold ? base : `${base} translateX(${jx}px) translateY(${bob}px) rotate(${tilt}deg)`,
   };
 
   return (
@@ -75,6 +80,7 @@ export const Puppet: React.FC<{
       }} />
       {/* 本体 */}
       <Img src={staticFile(src)} style={{...common, left: x, bottom: down}} />
+    {act && <Accent act={act} age={age} size={size} x={x} down={down} />}
     </>
   );
 };
