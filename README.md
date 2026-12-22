@@ -1,4 +1,5 @@
 # 哈士奇拆游
+全平台运营先读 [最新运营背景](docs/operations.md) 和 [IP 设计状态](docs/ip-concepts.md)。
 
 账号「哈士奇拆游」，栏目「拆游日记」。Remotion 工程，逻辑画布 1920×1080，导出 2560×1440、30fps。
 
