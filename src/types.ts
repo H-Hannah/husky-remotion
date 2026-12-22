@@ -87,6 +87,7 @@ export type Scene = {
   /** 大字收到这句开始前结束；不填则留到幕尾 */
   bigtextUntilLine?: number;
   bigtexts?: string[];
+  closingHeroLine?: number; // 结尾反转跟哪句口播入场
   stamp?: string;
   emo?: Emo;
   weirdMeter?: number;

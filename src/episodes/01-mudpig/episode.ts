@@ -46,7 +46,15 @@ export const episode01: Episode = {
 
   bgm: 'common/bgm/trap-bgm.mp3',
   tts: true,
-  timings,
+  // 本地重算配音前用草剪句窗，实测时长优先。保留旧幕名对应的音频供其他段落复用。
+  timings: {
+    's05-other-side-v3-1': 1.2, 's05-other-side-v3-2': 1.8,
+    's06-head-v3-1': 1.3, 's06-head-v3-2': 1.9,
+    's07-back-v3-1': 1.8, 's07-back-v3-2': 2,
+    's09-hooves-ears-v3-1': 2.2, 's09-hooves-ears-v3-2': 1.8, 's09-hooves-ears-v3-3': 2.1,
+    's14-final-v3-1': 1.7, 's14-final-v3-2': 1.4, 's14-final-v3-3': 1, 's14-final-v3-4': 1.4,
+    ...timings,
+  },
   bg: 'episodes/01-mudpig/bg/game.png',
 
   cover: {
@@ -66,7 +74,7 @@ export const episode01: Episode = {
     title: '最怕洗澡的狗，怎么给猪洗上头了？｜哈士奇拆游03',
     tags: ['#哈士奇拆游', '#泥んこ豚洗い', '#日本小游戏', '#解压游戏', '#洗猪模拟器', '#网页游戏'],
     desc: '今天哈士奇接了个清洁大单：把一只从头到脚裹满泥巴的猪洗干净。\\n看起来拿水枪冲一冲就完事，真上手才发现，侧面、屁股、背部、肚子底下、猪蹄和耳朵边，一个死角都不能漏。\\n游戏《泥んこ豚洗い》：https://keifurukawafunnych.com/games/mud-pig-wash/\\n没有复杂规则，也没有时间压力，主打一个看着泥巴一点点消失的解压感。你觉得最难洗的是哪个位置？评论区告诉哈士奇。',
-    pinned: '你觉得这只猪最难洗的地方是哪儿？屁股底下、猪蹄缝，还是耳朵后面？评论区给哈士奇出题！',
+    pinned: '说好再刷一条就去洗澡，你现在刷到第几条了？下期拆什么，评论区点名！',
   },
 
   scenes: [
@@ -120,36 +128,36 @@ export const episode01: Episode = {
       ],
     },
     {
-      id: 's05-other-side-v2',
+      id: 's05-other-side-v3',
       type: 'reaction',
       total: 138,
       clips: [V4],
       emo: 'normal',
       lines: [
-        {id: 1, text: '收工！', say: '收工！', tone: 'deadpan'},
-        {id: 2, text: '谁给我又上了一头？', say: '谁给我又上了一头？', tone: 'teasing', board: '🔄 还有一面'},
+        {id: 1, text: '到点，关电脑！', say: '到点，关电脑！', tone: 'deadpan'},
+        {id: 2, text: '叮！老板问，在吗？', say: '叮！老板问，在吗？', tone: 'teasing'},
       ],
     },
     {
-      id: 's06-head-v2',
+      id: 's06-head-v3',
       type: 'reaction',
       total: 120,
       clips: [V5],
       emo: 'happy',
       lines: [
-        {id: 1, text: '闭眼，闭眼。', say: '闭眼，闭眼。', tone: 'amused'},
-        {id: 2, text: '这句怎么听着这么耳熟？', say: '这句怎么听着这么耳熟？', tone: 'challenging, amused', board: '🐶 洗澡阴影'},
+        {id: 1, text: '闭眼！水进眼睛了！', say: '闭眼！水进眼睛了！', tone: 'amused'},
+        {id: 2, text: '完了，我怎么跟我妈一个腔？', say: '完了，我怎么跟我妈一个腔？', tone: 'challenging, amused'},
       ],
     },
     {
-      id: 's07-back-v2',
+      id: 's07-back-v3',
       type: 'reaction',
       total: 150,
       clips: [V6],
       emo: 'normal',
       lines: [
-        {id: 1, text: '听，水枪扫过这一条。', say: '听，水枪扫过这一条。', tone: 'deadpan'},
-        {id: 2, text: '冲一下，少一块。', say: '冲一下，少一块。', tone: 'amused', board: '💦 再来一下'},
+        {id: 1, text: '水槽里俩碗，泡了一天。', say: '水槽里俩碗，泡了一天。', tone: 'deadpan'},
+        {id: 2, text: '这猪多一粒泥我都忍不了。', say: '这猪多一粒泥我都忍不了。', tone: 'amused'},
       ],
     },
     {
@@ -166,15 +174,15 @@ export const episode01: Episode = {
       ],
     },
     {
-      id: 's09-hooves-ears-v2',
+      id: 's09-hooves-ears-v3',
       type: 'reaction',
       total: 225,
       clips: [V8],
       emo: 'angry',
       lines: [
         {id: 1, text: '干了六年测试，职业病犯了。', say: '干了六年测试，职业病犯了。', tone: 'deadpan'},
-        {id: 2, text: '蹄缝，过。耳朵后面……', say: '蹄缝，过。耳朵后面……', tone: 'teasing', board: '🔍 发现漏洗'},
-        {id: 3, text: '这点泥不掉，我下不了班。', say: '这点泥不掉，我下不了班。', tone: 'proud, amused', board: '为泥加班'},
+        {id: 2, text: '蹄缝，过。耳朵后面……', say: '蹄缝，过。耳朵后面……', tone: 'teasing'},
+        {id: 3, text: '是谁提的加班？哦，我自己。', say: '是谁提的加班？哦，我自己。', tone: 'proud, amused'},
       ],
     },
     {
@@ -228,18 +236,19 @@ export const episode01: Episode = {
       ],
     },
     {
-      id: 's14-final-v2',
+      id: 's14-final-v3',
       type: 'final',
       total: 180,
       score: 4,
-      bigtexts: ['四根狗粮', '下期拆什么？', '你来出题', '评论区点名🐾'],
+      closingHeroLine: 4,
+      bigtexts: ['四根狗粮', '说好马上洗', '再刷一条…', '下期拆什么？评论区点名🐾'],
       stamp: '评论区告诉我',
       emo: 'happy',
       lines: [
-        {id: 1, text: '四根狗粮。下回还给猪洗。', say: '四根狗粮。下回还给猪洗。', tone: 'proud, amused'},
-        {id: 2, text: '给我洗？免谈。', say: '给我洗？免谈。', tone: 'amused'},
-        {id: 3, text: '下期拆什么？', say: '下期拆什么？', tone: 'curious'},
-        {id: 4, text: '评论区点名！', say: '评论区点名！', tone: 'excited'},
+        {id: 1, text: '四根狗粮。猪洗完了。', say: '四根狗粮。猪洗完了。', tone: 'proud, amused'},
+        {id: 2, text: '我妈问，那你呢？', say: '我妈问，那你呢？', tone: 'amused'},
+        {id: 3, text: '我？马上洗！', say: '我？马上洗！', tone: 'curious'},
+        {id: 4, text: '等我再刷一条。', say: '等我再刷一条。', tone: 'excited'},
       ],
     },
   ],

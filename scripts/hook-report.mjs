@@ -5,7 +5,10 @@ const slug = process.argv[2] || '02-wariwari';
 const src = fs.readFileSync(`src/episodes/${slug}/episode.ts`, 'utf8');
 const timingsSrc = fs.existsSync(`src/episodes/${slug}/timings.ts`)
   ? fs.readFileSync(`src/episodes/${slug}/timings.ts`, 'utf8') : '';
-const timings = Object.fromEntries([...timingsSrc.matchAll(/"([\w-]+)":\s*([\d.]+)/g)].map((m) => [m[1], Number(m[2])]));
+// 未配音的幕也计入草剪时长，实测值覆盖对应的估时。
+const draft = src.match(/timings:\s*\{([^}]*)\}/)?.[1] ?? '';
+const durations = [draft, timingsSrc].join('\n');
+const timings = Object.fromEntries([...durations.matchAll(/['"]([\w-]+)['"]:\s*([\d.]+)/g)].map((m) => [m[1], Number(m[2])]));
 
 const BAN = ['猎奇', '恶心', '精神污染', '家人们', '宝子们', '教你', '一起进步', '太离谱了'];
 const TONES = ['curious','challenging','teasing','amused','deadpan','annoyed','mock-shocked','proud','excited','smug'];

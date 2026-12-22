@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
 import type {Episode as Ep, Scene} from './types';
+import {Punchline} from './episodes/01-mudpig/Punchline';
 import {OpeningHook} from './scenes/OpeningHook';
 import {Reaction} from './scenes/Reaction';
 import {Versus} from './scenes/Versus';
@@ -150,6 +151,7 @@ export const EpisodeComp: React.FC<{ep: Ep}> = ({ep}) => {
                 {/* 场景内容（Puppet 靠 TalkCtx 判断在不在说话） */}
                 <TalkCtx.Provider value={wins}>
                   <SceneSwitch scene={scene} />
+                  {ep.slug === '01-mudpig' ? <Punchline id={scene.id} /> : null}
                 </TalkCtx.Provider>
 
               </Sequence>

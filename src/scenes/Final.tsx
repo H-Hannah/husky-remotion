@@ -28,8 +28,8 @@ type Win = {line: Line; from: number; to: number};
 /** 后半段：下期提示 → 游戏名 → 爪印打字机；起止跟口播句窗走，不按幕长百分比瞎切 */
 const ClosingBeat: React.FC<{
   kicker: string; hero: string; paw: string;
-  second: number; subs: Win[];
-}> = ({kicker, hero, paw, second, subs}) => {
+  second: number; subs: Win[]; heroLine?: number;
+}> = ({kicker, hero, paw, second, subs, heroLine}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const chars = [...paw];
@@ -37,8 +37,9 @@ const ClosingBeat: React.FC<{
   const pawLine = subs.find((w) => /评论区|点名|爪印/.test(w.line.text)) ?? subs[3];
   // 揭秘下期 = 口播说到下期那句；爪印 = 口播说到评论区那句
   const kFrom = nextLine?.from ?? second;
-  const hFrom = kFrom + 8;
-  const pFrom = pawLine?.from ?? Math.max(hFrom + 16, (nextLine?.to ?? second) + 4);
+  const reveal = subs.find((w) => w.line.id === heroLine);
+  const hFrom = reveal?.from ?? kFrom + 8;
+  const pFrom = reveal ? reveal.to : pawLine?.from ?? Math.max(hFrom + 16, (nextLine?.to ?? second) + 4);
   const typeSpeed = 2;
   const typeFrames = chars.length * typeSpeed;
   const rawTyped = Math.floor((frame - pFrom) / typeSpeed);
@@ -171,6 +172,7 @@ export const Final: React.FC<{scene: Scene}> = ({scene}) => {
           kicker={bt[1] ?? ''}
           hero={bt[2] ?? ''}
           paw={bt[3] ?? ''}
+          heroLine={scene.closingHeroLine}
           second={second}
           subs={subs}
         />
