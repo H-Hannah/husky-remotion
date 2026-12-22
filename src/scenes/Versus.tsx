@@ -33,9 +33,9 @@ const PopIn: React.FC<{
 };
 
 const Figure: React.FC<{
-  img: string; label: string; cx: number; color: string; from: number; hot: boolean;
-}> = ({img, label, cx, color, from, hot}) => (
-  <PopIn from={from} style={{position: 'absolute', left: cx, top: 120, width: 560, transform: 'translateX(-50%)', transformOrigin: 'center top'}}>
+  img: string; label: string; cx: number; color: string; from: number; hot: boolean; sfx?: boolean;
+}> = ({img, label, cx, color, from, hot, sfx}) => (
+  <PopIn from={from} sfx={sfx} style={{position: 'absolute', left: cx, top: 120, width: 560, transform: 'translateX(-50%)', transformOrigin: 'center top'}}>
     <div style={{
       textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 40,
       color: hot ? C.paper : color,
@@ -96,7 +96,7 @@ export const Versus: React.FC<{scene: Scene}> = ({scene}) => {
       />
       <Figure
         img={v.right.img} label={v.right.label} cx={1380} color={C.red}
-        from={t2} hot={live >= 2}
+        from={v.simultaneous ? t1 : t2} sfx={!v.simultaneous} hot={live >= 2}
       />
 
       <PopIn from={t2} sfx={false} style={{

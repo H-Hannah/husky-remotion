@@ -13,4 +13,36 @@ npx remotion still cover-<slug> out/cover-<slug>.png --scale=1.3333333333333333
 
 `--scale` 必须写满 `1.3333333333333333`。写成 `1.3333` 时高度不是整数，渲染会报错。
 
-已有期次：`01-mudpig` 洗泥猪（保留），`02-wariwari` 掰筷子（成片在 `out/`）。下一期是《帮同事祛黑头》。
+## 创作入口
+
+[账号策略与三个栏目](docs/account-strategy.md) · [首轮 20 个选题](docs/topics.md) · [人设](docs/persona-guide.md) · [每期输入包](docs/episode-input.md)
+
+## 在制 · 第 03 期《洗泥猪》
+
+保留原目录 `01-mudpig`。旧项目祛黑头也使用过 03，渲染请认准合成 ID。录屏、截图和公共素材已纳入 Git 的 `public/`，包含 `episodes/01-mudpig/shots/{before,after,iloveu}.jpg`。新版幕名带 `-v2`，避免复用旧口播。当前时间为草剪估值。
+
+### 无旁白预览
+
+运行 `npm run dev` 选择 `preview-01-mudpig`，保留游戏声、音乐、音效和新版字幕。仓库中的旧旁白与新稿不匹配。导出预览可执行
+
+```bash
+npx remotion render preview-01-mudpig out/03-mudpig-preview.mp4 --scale=0.5 --crf=20
+```
+
+### 正式配音与输出
+
+设置 Fish 环境变量并安装 ffprobe 后，从根目录执行以下步骤。确认 29 条新版口播全部生成后再重算句窗，避免覆盖草剪估值。
+
+```bash
+node --env-file-if-exists=.env scripts/tts.mjs 01-mudpig
+node scripts/timings.mjs 01-mudpig
+node scripts/lint.mjs 01-mudpig
+node scripts/hook-report.mjs 01-mudpig
+npx remotion studio
+```
+
+选择 `ep-01-mudpig`，核对翻面和耳后花字、两张对照图同时入场、第二句圈出 I ♥ U、结尾点名。确认后执行：
+
+```bash
+npx remotion render ep-01-mudpig out/03-mudpig.mp4 --scale=1.3333333333333333 --codec=h264 --crf=18
+```

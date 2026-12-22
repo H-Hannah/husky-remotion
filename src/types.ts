@@ -74,6 +74,8 @@ export type Scene = {
   type: SceneType;
   total: number;
   bg?: string;   // 纯字幕背景图（相对 public/，可选）
+  bgFrom?: number;
+  bgTo?: number;
   fg?: string;   // 纯字幕前景图（相对 public/，可选）
   clips?: Clip[];
   tail?: number;   // 录屏播完后，定格最后一帧的额外帧数
@@ -100,6 +102,7 @@ export type Scene = {
     left: { img: string; label: string };
     right: { img: string; label: string };
     result: string;
+    simultaneous?: boolean;
     /** 跟口播依次砸上的短筹码，最多 4 条 */
     facts?: string[];
   };

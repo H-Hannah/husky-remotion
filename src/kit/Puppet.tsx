@@ -15,7 +15,9 @@ export const Puppet: React.FC<{
   enter?: 'faceIn' | 'whipIn' | 'dropIn' | 'none';
   enterAt?: number;
   mouth?: boolean;
-}> = ({emo, size = 420, x = 48, down = 112, enter = 'none', enterAt = 0, mouth = true}) => {
+  calm?: boolean;
+  hold?: boolean;
+}> = ({emo, size = 420, x = 48, down = 112, enter = 'none', enterAt = 0, mouth = true, calm = false, hold = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const cues = useContext(TalkCtx);
@@ -41,7 +43,7 @@ export const Puppet: React.FC<{
   }
 
   // 常驻呼吸 + 摇摆；说话上下起伏
-  const sway = Math.sin((frame / K.swayPeriod) * Math.PI * 2 + 1.2) * K.swayDeg;
+  const sway = calm ? 0 : Math.sin((frame / K.swayPeriod) * Math.PI * 2 + 1.2) * K.swayDeg;
   const bob = talking ? Math.abs(phase) * K.speakBob : 0;
 
   // 情绪微动
@@ -58,7 +60,7 @@ export const Puppet: React.FC<{
     objectFit: 'contain' as const,
     objectPosition: 'center bottom',
     transformOrigin: '50% 100%',
-    transform: `${base} translateX(${jx}px) translateY(${bob}px) rotate(${tilt}deg)`,
+    transform: hold ? base : `${base} translateX(${jx}px) translateY(${bob}px) rotate(${tilt}deg)`,
   };
 
   return (

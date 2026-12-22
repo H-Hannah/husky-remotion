@@ -6,7 +6,7 @@
 ## 0. Rule Zero —— 只读唯一标准书
 
 1. 动工前先读 `docs/husky-standard.md`（§00 → §06 + **§15 踩坑** + **§16 编导验收**）。
-2. 写稿前读 `docs/persona-guide.md`。
+2. 选题先读 `docs/account-strategy.md`、`docs/topics.md`。写稿前读 `docs/persona-guide.md`，用 `docs/episode-input.md` 确认主栏目、反差和素材。全平台共用一条母版。
 3. 交付前必跑：
    - `node scripts/lint.mjs <slug>`（数据/字幕/字段）
    - `node scripts/hook-report.mjs <slug>`（内容/节奏）
@@ -46,7 +46,7 @@
 
 ## 4. 现在做到哪（2026-12-22）
 
-- `01-mudpig` 洗泥猪：留着，不改。旧版画面（立绘 420、旧封面、旧结尾）。
+- `01-mudpig` 洗泥猪是第 03 期，在制。保留素材目录和合成 ID。v2 句窗为估时，需要新配音后重算。
 - `02-wariwari` 掰筷子：成片 `out/02-wariwari.mp4`，封面 `out/cover-02-wariwari.png`。
-- `03-hanakakusen` 帮同事祛黑头：成片 `out/03-hanakakusen.mp4`，封面 `out/cover-03-hanakakusen.png`。黄灯选题。踩坑已入 `husky-standard.md` §15。
-- 画面开关：`isLaidLayout(slug)`（`slug !== '01-mudpig'`）。封面四行字走 `cover.premise/hero/tail/deed/archiveNo`；右侧品牌角为 L 竖轨（非旋转楔形）。
+- 旧工程同样标 03，按 slug 区分，不自动重排其他期次。`03-hanakakusen` 帮同事祛黑头：成片 `out/03-hanakakusen.mp4`，封面 `out/cover-03-hanakakusen.png`。黄灯选题。踩坑已入 `husky-standard.md` §15。
+- 画面开关：`isLaidLayout(slug)`（当前全开）。封面四行字走 `cover.premise/hero/tail/deed/archiveNo`；右侧品牌角为 L 竖轨（非旋转楔形）。

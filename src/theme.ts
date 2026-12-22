@@ -39,8 +39,11 @@ export const STROKE = 5;
 export const SHADOW = '0 5px 0 #000';
 export const RADIUS = 0;
 
-/** 新画面（立绘 640 / 开场竖排 / 结尾三连 / 封面楔形）。04 重制起停用 01 的旧版开关。 */
-export const isLaidLayout = (_slug: string) => true;
+/** 新画面（立绘 640 / 开场竖排 / 结尾三连 / 封面楔形）。洗泥猪也使用新画面。 */
+export const isLaidLayout = (_slug: string) => {
+  void _slug; // 保留按 slug 选择布局的调用接口
+  return true;
+};
 export const DUR = {in: 10, out: 4, zoom: 42};
 
 /** 音量唯一源（标准书：游戏原声 0.9 / TTS 1.0 / BGM ≤0.1） */

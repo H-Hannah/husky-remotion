@@ -180,7 +180,7 @@ export const Final: React.FC<{scene: Scene}> = ({scene}) => {
       {!showClosing ? (
         <Stamp text={scene.stamp ?? ''} cx={1340} cy={608} from={stampFrom} to={scene.total - 10} />
       ) : null}
-      <Puppet emo={scene.emo ?? 'happy'} enter={laid ? 'none' : 'dropIn'} enterAt={0} size={laid ? 640 : 420} x={laid ? 64 : 90} down={laid ? 80 : 130} />
+      <Puppet hold={popping} emo={scene.emo ?? 'happy'} enter={laid ? 'none' : 'dropIn'} enterAt={0} size={laid ? 640 : 420} x={laid ? 64 : 90} down={laid ? 80 : 130} />
       {subs.map((w) => <Sub key={w.line.id} text={w.line.text} from={w.from} to={w.to} />)}
     </AbsoluteFill>
   );
