@@ -10,8 +10,7 @@
 3. 交付前必跑：
    - `node scripts/lint.mjs <slug>`（数据/字幕/字段）
    - `node scripts/hook-report.mjs <slug>`（内容/节奏）
-   - `npx remotion studio`（scrub 无 removeChild；末 5s 下期/爪印跟口播）
-   - 成片抽帧：开场 2s / 中段 / 末 8s（见标准 §16）
+   - 检查通过后直接推送，用户在本地预览、验收和导出。除非用户明确要求，不启动 Studio、不渲染预览或抽帧。
 4. 动效/色板数值唯一源：`src/theme.ts`；不许在组件里手写曲线/色值。
 
 ## 1. 硬约束

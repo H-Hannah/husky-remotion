@@ -18,6 +18,9 @@ export const Punchline: React.FC<{id: string}> = ({id}) => {
   if (!beat) return null;
   const last = cues[beat.lines.length - 1];
   if (!last || frame < cues[0].from || frame >= last.to + MOTION.punchCam.hold) return null;
+  const M = MOTION.pig;
+  const opacity = M.ease(Math.max(0, Math.min(1, (frame - cues[0].from) / M.card,
+    (last.to + M.settle - frame) / M.card)));
   const index = cues.reduce((n, cue, i) => frame >= cue.from ? i : n, 0);
   const age = frame - cues[index].from;
   const pop = MOTION.chipPop;
@@ -25,7 +28,7 @@ export const Punchline: React.FC<{id: string}> = ({id}) => {
     {extrapolateRight: 'clamp'});
   if (id === 's05-other-side-v4') {
     return (
-      <div style={{position:'absolute', left:56, top:78, fontFamily:FONT, fontWeight:900,
+      <div style={{position:'absolute', opacity, left:56, top:78, fontFamily:FONT, fontWeight:900,
         minWidth:322, background:C.paper, color:C.ink, boxShadow:SHADOW, transform:`scale(${scale})`}}>
         <div style={{display:'flex', alignItems:'center', gap:14, padding:'8px 18px',
           background:C.ink, color:C.paper, fontSize:32}}>
@@ -38,23 +41,23 @@ export const Punchline: React.FC<{id: string}> = ({id}) => {
   }
   if (id === 's09-hooves-ears-v4') {
     return (
-      <div style={{position:'absolute', left:52, top:68, fontFamily:FONT, fontWeight:900,
+      <div style={{position:'absolute', opacity, left:52, top:68, fontFamily:FONT, fontWeight:900,
         background:C.paper, color:C.ink, padding:'12px 20px', boxShadow:SHADOW, transform:'rotate(-3deg)'}}>
         <div style={{letterSpacing:5, fontSize:30, borderBottom:`4px solid ${C.ink}`}}>{beat.label}</div>
         <div style={{fontSize:34}}>✓ 猪头、猪背</div>
         {index > 0 && <div style={{fontSize:34}}>✓ 蹄缝通过</div>}
         {frame >= cues[1].from + 12 && <div style={{fontSize:34, color:C.red}}>× 耳后漏洗</div>}
         {index === 2 && <div style={{fontSize:32}}>× 测试员精神状态</div>}
-        {index === 2 && age >= 13 && <div style={{position:'absolute', left:224, top:75, padding:'2px 14px',
+        {index === 2 && age >= 18 && <div style={{position:'absolute', left:224, top:75, padding:'2px 14px',
           fontSize:44, whiteSpace:'nowrap', background:C.red, color:C.paper,
-          transform:`rotate(8deg) scale(${interpolate(age,[13,18],[MOTION.stamp.fromScale,1],{extrapolateRight:'clamp'})})`}}>打回重洗</div>}
+          transform:`rotate(8deg) scale(${interpolate(age,[18,23],[MOTION.stamp.fromScale,1],{extrapolateRight:'clamp'})})`}}>打回重洗</div>}
       </div>
     );
   }
   const crossed = beat.strike && index > 0;
   const lastBeat = index === beat.lines.length - 1;
   return (
-    <div style={{position: 'absolute', left: 54, top: 98, fontFamily: FONT,
+    <div style={{position: 'absolute', opacity, left: 54, top: 98, fontFamily: FONT,
       fontWeight: 900, color: C.paper, transform: 'rotate(-3deg)', boxShadow: SHADOW}}>
       <div style={{background: C.ink, fontSize: 32, padding: '4px 16px'}}>
         {beat.label}
@@ -66,7 +69,7 @@ export const Punchline: React.FC<{id: string}> = ({id}) => {
           height: 7, background: C.red, transformOrigin: 'left',
           transform: `rotate(-6deg) scaleX(${Math.min(1, (frame - cues[1].from) / pop.in)})`}} />}
       </div>
-      {index > 0 && <div style={{position: 'absolute', top: '75%', left: '66%',
+      {index > 0 && <div style={{position: 'absolute', top: '91%', left: '60%',
         background: C.red, border: `4px solid ${C.ink}`, boxShadow: SHADOW,
         padding: '0 14px', fontSize: lastBeat ? 58 : 46, whiteSpace: 'nowrap',
         transform: `rotate(9deg) scale(${scale})`}}>

@@ -19,7 +19,7 @@ export const lineWindows = (
     for (const line of lines) {
       const f = Math.round(timings![`${sceneId}-${line.id}`] * 30);
       out.push({line, from: cur, to: Math.min(total - endPad, cur + f)});
-      cur += f + 6;                                   // 句间 6 帧
+      cur += f + (line.pauseAfter ?? 6);
     }
     return out;
   }

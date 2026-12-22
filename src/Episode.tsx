@@ -2,7 +2,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
 import type {Episode as Ep, Scene} from './types';
 import {PigEffects} from './episodes/01-mudpig/PigEffects';
-import {Punchline} from './episodes/01-mudpig/Punchline';
+import {PigScenes, PigTransition} from './episodes/01-mudpig/PigScenes';
+import {pigTimeline, type Shot} from './episodes/01-mudpig/cut';
 import {OpeningHook} from './scenes/OpeningHook';
 import {Reaction} from './scenes/Reaction';
 import {Versus} from './scenes/Versus';
@@ -17,7 +18,7 @@ import {CueCtx, TalkCtx} from './kit/CueCtx';
 import {Backdrop} from './kit/Backdrop';
 import {Card} from './scenes/Card';
 import {Evidence} from './scenes/Evidence';
-import {AUDIO} from './theme';
+import {AUDIO, MOTION} from './theme';
 
 const SceneSwitch: React.FC<{scene: Scene}> = ({scene}) => {
   switch (scene.type) {
@@ -104,29 +105,42 @@ const resolve = (ep: Ep) => {
   });
 };
 
-export const episodeFrames = (ep: Ep) =>
-  resolve(ep).reduce((a, s) => a + s.total, 0);
+export const timeline = (ep: Ep): Shot[] => {
+  if (ep.slug === '01-mudpig') return pigTimeline(ep);
+  let cursor = 0;
+  return resolve(ep).map(scene => {
+    const from = cursor;
+    cursor += scene.total;
+    return {scene, from};
+  });
+};
+
+const planLength = (plan: Shot[]) =>
+  plan.reduce((end, s) => Math.max(end, s.from + s.scene.total), 0);
+
+export const episodeFrames = (ep: Ep) => planLength(timeline(ep));
 
 export const EpisodeComp: React.FC<{ep: Ep}> = ({ep}) => {
   const pig = ep.slug === '01-mudpig';
-  const scenes = resolve(ep);
-
-  let cursor = 0;
-  const plan = scenes.map((s) => {
-    const from = cursor;
-    cursor += s.total;
-    return {scene: s, from};
-  });
+  const plan = React.useMemo(() => timeline(ep), [ep]);
+  const duration = planLength(plan);
 
   // 旁白结束后留出三秒水声，彩蛋揭晓前让配乐停一拍。
-  const rests = plan.flatMap(({scene, from}) => {
+  const rests = plan.flatMap(({scene, from}, i) => {
     const end = from + scene.total;
-    if (scene.listenFrames) return [[end - 12 - scene.listenFrames, end]];
-    if (scene.voiceStart) return [[from, from + scene.voiceStart]];
+    if (scene.listenFrames) {
+      const beforeCut = plan[i + 1]?.from ?? end;
+      return [[beforeCut - scene.listenFrames, end]];
+    }
+    if (scene.type === 'evidence' && scene.voiceStart) return [[from, from + scene.voiceStart]];
     return [];
   });
-  const music = (frame: number) => rests.reduce((gain, [start, end]) =>
-    Math.min(gain, Math.max(0, start - frame, frame - end) / 8), 1) * 0.055;
+  const music = (frame: number) => {
+    const level = rests.reduce((gain, [start, end]) =>
+      Math.min(gain, Math.max(0, start - frame, frame - end) / MOTION.pig.look), 1);
+    const fade = Math.max(0, Math.min(1, (duration - 1 - frame) / MOTION.pig.glide));
+    return level * fade * 0.055;
+  };
 
   return (
     <CueCtx.Provider value={{slug: ep.slug, timings: ep.timings}}>
@@ -134,39 +148,42 @@ export const EpisodeComp: React.FC<{ep: Ep}> = ({ep}) => {
         <AbsoluteFill style={{background: '#0A0A0A'}}>
           {ep.bgm ? <Audio src={staticFile(ep.bgm)} loop loopVolumeCurveBehavior="extend" volume={pig ? music : AUDIO.bgm} /> : null}
 
-          {plan.map(({scene, from}, i) => {
+          {plan.map(({scene, from, cut}, i) => {
             const wins = lineWindows(scene.lines, scene.total, scene.voiceStart ?? 6, 12, scene.id, ep.timings);
             return (
               <Sequence key={scene.id} from={from} durationInFrames={scene.total} name={scene.id}>
 
                 {/* 转场音效 */}
-                {i > 0 && (!pig || scene.type === 'steps' || scene.type === 'versus') ? <Sfx src="common/sfx/whoosh.wav" at={0} volume={0.35} dur={20} /> : null}
+                {i > 0 && !pig ? <Sfx src="common/sfx/whoosh.wav" at={0} volume={0.35} dur={20} /> : null}
 
-                {/* 品牌底：永远垫在最底层，只在 0–940 的舞台区，字幕条保持纯黑 */}
-                <Sequence
-                  from={scene.bgFrom ?? 0}
-                  durationInFrames={Math.max(1, (scene.bgTo ?? scene.total) - (scene.bgFrom ?? 0))}
-                >
-                  <Backdrop img={scene.bg ?? ep.bg} />
-                </Sequence>
+                <PigTransition cut={cut} rackOut={plan[i + 1]?.cut === 'focus'} total={scene.total}>
+                  {/* 品牌底：永远垫在最底层，只在 0–940 的舞台区，字幕条保持纯黑 */}
+                  <Sequence
+                    from={scene.bgFrom ?? 0}
+                    durationInFrames={Math.max(1, (scene.bgTo ?? scene.total) - (scene.bgFrom ?? 0))}
+                  >
+                    <Backdrop img={scene.bg ?? ep.bg} />
+                  </Sequence>
 
-                {/* 旁白：一句一个文件，窗口按音频时长 */}
-                {wins.map((w) => (
-                  <Voice
-                    key={`v-${scene.id}-${w.line.id}`}
-                    src={ep.tts ? `episodes/${ep.slug}/tts/${scene.id}-${w.line.id}.mp3` : undefined}
-                    gain={pig ? 0.58 : AUDIO.voice}
-                    at={w.from}
-                    dur={w.to - w.from}
-                  />
-                ))}
+                  {/* 旁白：一句一个文件，窗口按音频时长 */}
+                  {wins.map((w) => (
+                    <Voice
+                      key={`v-${scene.id}-${w.line.id}`}
+                      src={ep.tts ? `episodes/${ep.slug}/tts/${scene.id}-${w.line.id}.mp3` : undefined}
+                      gain={pig ? 0.58 : AUDIO.voice}
+                      at={w.from}
+                      dur={w.to - w.from}
+                    />
+                  ))}
 
-                {/* 场景内容（Puppet 靠 TalkCtx 判断在不在说话） */}
-                <TalkCtx.Provider value={wins}>
-                  <SceneSwitch scene={scene} />
-                  {pig && <PigEffects scene={scene} />}
-                  {ep.slug === '01-mudpig' ? <Punchline id={scene.id} /> : null}
-                </TalkCtx.Provider>
+                  {/* 场景内容（Puppet 靠 TalkCtx 判断在不在说话） */}
+                  <TalkCtx.Provider value={wins}>
+                    {pig ? <>
+                      <PigScenes scene={scene}><SceneSwitch scene={scene} /></PigScenes>
+                      <PigEffects scene={scene} />
+                    </> : <SceneSwitch scene={scene} />}
+                  </TalkCtx.Provider>
+                </PigTransition>
 
               </Sequence>
             );

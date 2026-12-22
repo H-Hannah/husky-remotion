@@ -14,13 +14,14 @@ const ClipVideo: React.FC<{clip: Clip; played: number}> = ({clip, played}) => {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame();
   const holding = frame >= played;
+  const [fadeIn, fadeOut] = clip.waterFade ?? [3, 3];
 
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: STAGE_H,
       background: '#000', overflow: 'hidden'}}>
       {clip.waterTrack && <Sequence durationInFrames={played}>
         <Audio src={staticFile(clip.waterTrack)} playbackRate={clip.rate ?? 1}
-          volume={(f) => Math.max(0, Math.min(1, f / 3, (played - f) / 3))} />
+          volume={(f) => Math.sqrt(Math.max(0, Math.min(1, f / fadeIn, (played - 1 - f) / fadeOut)))} />
       </Sequence>}
       <Freeze frame={played - 1} active={holding}>
         <OffthreadVideo

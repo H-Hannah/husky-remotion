@@ -48,6 +48,7 @@ export type ClipMark = {at: number; name: string}; // at = 录屏里第几秒换
 
 export type Clip = {
   waterTrack?: string;
+  waterFade?: [number, number]; // 与前后镜头交叠的帧数
   key: string; cls: string; frames: number; rate?: number; range?: [number, number];
   zoom?: number;        // 画面放大倍数（1 = 不放大）
   zoomOrigin?: string;  // 放大中心，默认 '50% 55%'
@@ -64,6 +65,7 @@ export type Line = {
   id: number;
   text: string;
   say?: string;
+  pauseAfter?: number; // 句间留白（帧）
   tone?: string;
   face?: Face;             // 这句口播时的表情；不写就用幕上的 emo
   act?: import('./kit/acting').Act;

@@ -8,9 +8,9 @@ import {BigText} from '../kit/BigText';
 import {Sub} from '../kit/Sub';
 import {Puppet} from '../kit/Puppet';
 import {Sfx} from '../kit/Sfx';
-import {SlugCtx} from '../kit/Clip';
+import {ClipBox, SlugCtx} from '../kit/Clip';
 import {useCues} from '../kit/CueCtx';
-import {AUDIO, C, FONT, SHADOW, isLaidLayout} from '../theme';
+import {AUDIO, C, FONT, MOTION, SHADOW, isLaidLayout} from '../theme';
 
 const PopIn: React.FC<{
   from: number; children: React.ReactNode; style?: React.CSSProperties; sfx?: boolean;
@@ -80,52 +80,67 @@ export const Versus: React.FC<{scene: Scene}> = ({scene}) => {
   const t4 = at(4, 100);
 
   const facts = v.facts ?? [];
+  const finish = scene.clips?.[0];
+  // 先给清洗完成的原片，再把两张定格照一同带进画面。
+  const played = finish ? Math.round(finish.frames / (finish.rate ?? 1)) : 0;
+  const {settle, look, chapter, card, ease} = MOTION.pig;
+  const progress = (age: number, duration: number) =>
+    finish ? ease(Math.max(0, Math.min(1, age / duration))) : 1;
+  const dissolve = progress(frame - played + settle, look);
+  const cardsOut = progress(scene.total - frame - look, card);
+  const puppetOut = progress(scene.total - frame - chapter, look);
+  const pairAt = finish ? played : t1;
 
   return (
     <AbsoluteFill>
-      {/* 顶栏 */}
-      <div style={{
-        position: 'absolute', left: 520, top: 28,
-        fontFamily: FONT, fontWeight: 900, fontSize: 28, letterSpacing: '0.1em',
-        color: C.paper, background: C.denim, padding: '6px 14px', boxShadow: SHADOW,
-      }}>{v.simultaneous ? '第二刀 · 为什么停不下来？' : '反差对照'}</div>
+      {finish && <AbsoluteFill style={{opacity:1 - dissolve}}>
+        <ClipBox clip={finish} holdTo={scene.total}/>
+      </AbsoluteFill>}
+      <AbsoluteFill style={{opacity: dissolve * cardsOut}}>
+        {/* 顶栏 */}
+        <div style={{
+          position: 'absolute', left: 520, top: 28,
+          fontFamily: FONT, fontWeight: 900, fontSize: 28, letterSpacing: '0.1em',
+          color: C.paper, background: C.denim, padding: '6px 14px', boxShadow: SHADOW,
+        }}>{v.simultaneous ? '第二刀 · 为什么停不下来？' : '反差对照'}</div>
 
-      <Figure
-        img={v.left.img} label={v.left.label} wide={v.simultaneous} cx={v.simultaneous ? 536 : 520} color={C.denim}
-        from={t1} hot={live === 1}
-      />
-      <Figure
-        img={v.right.img} label={v.right.label} wide={v.simultaneous} cx={1380} color={C.red}
-        from={v.simultaneous ? t1 : t2} sfx={!v.simultaneous} hot={live >= 2}
-      />
+        <Figure
+          img={v.left.img} label={v.left.label} wide={v.simultaneous} cx={v.simultaneous ? 536 : 520} color={C.denim}
+          from={pairAt} hot={live === 1}
+        />
+        <Figure
+          img={v.right.img} label={v.right.label} wide={v.simultaneous} cx={1380} color={C.red}
+          from={v.simultaneous ? pairAt : t2} sfx={!v.simultaneous} hot={live >= 2}
+        />
 
-      <PopIn from={t2} sfx={false} style={{
-        position: 'absolute', left: 960, top: 300,
-        transform: 'translate(-50%, -50%)',
-        fontFamily: FONT, fontWeight: 900, fontSize: 110, color: C.red,
-        textShadow: SHADOW,
-      }}>▶</PopIn>
+        <PopIn from={finish ? pairAt + MOTION.pig.card : t2} sfx={false} style={{
+          position: 'absolute', left: 960, top: 300,
+          transform: 'translate(-50%, -50%)',
+          fontFamily: FONT, fontWeight: 900, fontSize: 110, color: C.red,
+          textShadow: SHADOW,
+        }}>▶</PopIn>
 
-      {/* 口播句对应的筹码，依次砸上 */}
-      {facts[0] ? <Chip text={facts[0]} from={t1} color={C.denim} x={200} y={520} rotate={-6} /> : null}
-      {facts[1] ? <Chip text={facts[1]} from={t2} color={C.red} x={1480} y={520} rotate={5} /> : null}
-      {facts[2] ? <Chip text={facts[2]} from={t3} color={C.orange} x={700} y={700} rotate={-3} /> : null}
-      {facts[3] ? <Chip text={facts[3]} from={t4} color={C.red} x={1100} y={700} rotate={4} /> : null}
+        {/* 口播句对应的筹码，依次砸上 */}
+        {facts[0] ? <Chip text={facts[0]} from={t1} color={C.denim} x={200} y={520} rotate={-6} /> : null}
+        {facts[1] ? <Chip text={facts[1]} from={t2} color={C.red} x={1480} y={520} rotate={5} /> : null}
+        {facts[2] ? <Chip text={facts[2]} from={t3} color={C.orange} x={700} y={700} rotate={-3} /> : null}
+        {facts[3] ? <Chip text={facts[3]} from={t4} color={C.red} x={1100} y={700} rotate={4} /> : null}
 
-      <BigText
-        text={v.result}
-        cx={960} cy={v.simultaneous ? 720 : 640} size={88} color={v.simultaneous ? C.paper : C.red} hard={laid}
-        from={t3} to={scene.total - 8}
-      />
-
-      <Puppet
-        emo={scene.emo ?? 'think'}
-        enter="none"
-        size={v.simultaneous ? 394 : laid ? 560 : 420}
-        x={laid ? 40 : 20}
-        down={v.simultaneous ? 142 : laid ? 100 : 160}
-      />
-
+        <BigText
+          text={v.result}
+          cx={960} cy={v.simultaneous ? 720 : 640} size={88} color={v.simultaneous ? C.paper : C.red} hard={laid}
+          from={t3} to={finish ? scene.total : scene.total - 8}
+        />
+      </AbsoluteFill>
+      <AbsoluteFill style={{opacity: puppetOut}}>
+        <Puppet
+          emo={scene.emo ?? 'think'}
+          enter="none"
+          size={v.simultaneous ? 394 : laid ? 560 : 420}
+          x={laid ? 40 : 20}
+          down={v.simultaneous ? 142 : laid ? 100 : 160}
+        />
+      </AbsoluteFill>
       {subs.map((w) => <Sub key={w.line.id} text={w.line.text} from={w.from} to={w.to} />)}
     </AbsoluteFill>
   );

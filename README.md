@@ -19,7 +19,9 @@ npx remotion still cover-<slug> out/cover-<slug>.png --scale=1.3333333333333333
 
 ## 在制 · 第 03 期《洗泥猪》
 
-保留原目录 `01-mudpig`。旧项目祛黑头也使用过 03，渲染请认准合成 ID。录屏、截图和公共素材已纳入 Git 的 `public/`，包含 `episodes/01-mudpig/shots/{before,after,iloveu}.jpg`。第 10、11、13、14 幕使用 `-v5`（9 句），前面 18 句沿用旧录音，配音脚本会跳过已有文件。当前时间为草剪估值。
+保留原目录 `01-mudpig`。旧项目祛黑头也使用过 03，渲染请认准合成 ID。录屏、截图和公共素材已纳入 Git 的 `public/`，包含 `episodes/01-mudpig/shots/{before,after,iloveu}.jpg`。第 10、11、13、14 幕使用 `-v5`（9 句），前面 18 句沿用旧录音，配音脚本会跳过已有文件。本次重剪沿用全部 27 句配音，无需重新合成。无新版配音时，按草剪估值预览约 89.8 秒。
+
+镜头节奏在 `src/episodes/01-mudpig/cut.ts`。转场的交叠帧只计一次，口播按本地 `timings.ts` 排序，清洗录屏最高 1.55 倍速。
 
 ### 无旁白预览
 
@@ -43,7 +45,7 @@ node scripts/hook-report.mjs 01-mudpig
 npx remotion studio
 ```
 
-选择 `ep-01-mudpig`，核对翻面和耳后花字、两张对照图同时入场、第二句圈出 I ♥ U、结尾点名。确认后执行：
+选择 `ep-01-mudpig`，核对三秒纯水声、转身道谢后两张对照图同时入场、I ♥ U 先于口播出现，以及末尾自嘲和互动两拍。确认后执行：
 
 ```bash
 npx remotion render ep-01-mudpig out/03-mudpig.mp4 --scale=1.3333333333333333 --codec=h264 --crf=18
