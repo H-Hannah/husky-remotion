@@ -110,6 +110,7 @@ export type Scene = {
 };
 
 export type CoverSpec = {
+  layout?: 'closeup';
   titleLines: [string, string];
   promise: string;
   badge: string;

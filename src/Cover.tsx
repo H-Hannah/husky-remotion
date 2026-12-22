@@ -66,6 +66,33 @@ export const Cover: React.FC<{ep: Episode}> = ({ep}) => {
   const tail = cv.tail ?? '';
   const deed = cv.deed ?? cv.titleLines[1];
   const archiveNo = cv.archiveNo ?? ep.episode;
+  if (cv.layout === 'closeup' && cv.bg) {
+    return (
+      <AbsoluteFill style={{background: C.ink, fontFamily: FONT, fontWeight: 900,
+        color: C.paper, whiteSpace: 'nowrap', overflow: 'hidden'}}>
+        <Img src={staticFile(cv.bg)} style={{position: 'absolute', width: cv.bgWidth,
+          left: cv.bgLeft, top: cv.bgTop}} />
+        <div style={{position: 'absolute', inset: 0, background: C.ink,
+          clipPath: 'polygon(58% 0, 100% 0, 100% 100%, 50% 100%)'}} />
+        <div style={{position: 'absolute', left: 50, top: 48, background: C.ink,
+          fontSize: 42, padding: '5px 22px 9px', letterSpacing: 3}}>
+          {ep.series} <span style={{color: C.orange}}> / {archiveNo}</span>
+        </div>
+        <Img src={staticFile(`common/puppet/${cv.puppet}.png`)} style={{
+          position: 'absolute', height: 670, left: -16, bottom: -213,
+          transform: 'rotate(9deg)', filter: `drop-shadow(9px 4px 0 ${C.paper})`,
+        }} />
+        <div style={{position: 'absolute', top: 190, left: 1080, width: 680,
+          textAlign: 'center', transform: 'rotate(-5deg)', lineHeight: 1}}>
+          <div style={{fontSize: 78, letterSpacing: 7}}>{premise}</div>
+          <div style={{fontSize: 310, margin: '46px 0 54px', WebkitTextStroke: `8px ${C.paper}`}}>{hero}</div>
+          <div style={{display: 'inline-block', color: C.ink, background: C.orange,
+            fontSize: 142, padding: '16px 0 29px 30px', WebkitTextStroke: `4px ${C.ink}`}}>{tail}</div>
+        </div>
+        <BrandCorner />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{background: C.ink}}>
       {laid && (cv.bg ?? ep.bg) ? (
