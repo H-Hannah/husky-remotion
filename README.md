@@ -19,7 +19,7 @@ npx remotion still cover-<slug> out/cover-<slug>.png --scale=1.3333333333333333
 
 ## 在制 · 第 03 期《洗泥猪》
 
-保留原目录 `01-mudpig`。旧项目祛黑头也使用过 03，渲染请认准合成 ID。录屏、截图和公共素材已纳入 Git 的 `public/`，包含 `episodes/01-mudpig/shots/{before,after,iloveu}.jpg`。第 05、06、07、09、14 幕使用 `-v3`，其余沿用 `-v2`。已有上一版配音时，直接运行下方配音命令，默认只生成缺少的 13 条，保留其余 16 条。当前时间为草剪估值。
+保留原目录 `01-mudpig`。旧项目祛黑头也使用过 03，渲染请认准合成 ID。录屏、截图和公共素材已纳入 Git 的 `public/`，包含 `episodes/01-mudpig/shots/{before,after,iloveu}.jpg`。第 04 幕沿用旧录音，其余 28 句使用 `-v4` 文件名，配音脚本会跳过已有文件。当前时间为草剪估值。
 
 ### 无旁白预览
 

@@ -5,10 +5,10 @@ import {C, FONT, MOTION, SHADOW} from '../../theme';
 
 // 左上角留给哈士奇的内心戏。用实际配音的句窗切换，不占水枪操作区。
 const beats: Record<string, {label: string; lines: string[]; strike?: boolean}> = {
-  's05-other-side-v3': {label: '老板', lines: ['准备关机', '在吗？']},
-  's06-head-v3': {label: '浴室原声', lines: ['妈妈说的', '我说的？！']},
-  's07-back-v3': {label: '今日待办', lines: ['洗碗', '洗猪'], strike: true},
-  's09-hooves-ears-v3': {label: '验收单  /  03', lines: ['蹄缝待查', '耳后漏洗', '加班人：我']},
+  's05-other-side-v4': {label: '下班申请', lines: ['准时下班', '还有一面！']},
+  's06-head-v4': {label: '浴室原声', lines: ['妈妈说的', '我说的？！']},
+  's07-back-v4': {label: '今日待办', lines: ['洗碗', '洗猪'], strike: true},
+  's09-hooves-ears-v4': {label: '验收单  /  03', lines: ['蹄缝待查', '耳后漏洗', '加班人：我']},
 };
 
 export const Punchline: React.FC<{id: string}> = ({id}) => {
@@ -23,20 +23,20 @@ export const Punchline: React.FC<{id: string}> = ({id}) => {
   const pop = MOTION.chipPop;
   const scale = interpolate(age, [0, pop.in, pop.in + pop.settle], [0.8, pop.over, 1],
     {extrapolateRight: 'clamp'});
-  if (id === 's05-other-side-v3') {
+  if (id === 's05-other-side-v4') {
     return (
       <div style={{position:'absolute', left:56, top:78, fontFamily:FONT, fontWeight:900,
         minWidth:322, background:C.paper, color:C.ink, boxShadow:SHADOW, transform:`scale(${scale})`}}>
         <div style={{display:'flex', alignItems:'center', gap:14, padding:'8px 18px',
           background:C.ink, color:C.paper, fontSize:32}}>
           <span style={{background:C.orange, width:18, height:18}}/>
-          {index ? '老板  ·  1 条新消息' : '17:59'}
+          {index ? '下班申请 · 驳回' : '下班申请'}
         </div>
         <div style={{fontSize:56, padding:'4px 20px 14px'}}>{beat.lines[index]}</div>
       </div>
     );
   }
-  if (id === 's09-hooves-ears-v3') {
+  if (id === 's09-hooves-ears-v4') {
     return (
       <div style={{position:'absolute', left:52, top:68, fontFamily:FONT, fontWeight:900,
         background:C.paper, color:C.ink, padding:'12px 20px', boxShadow:SHADOW, transform:'rotate(-3deg)'}}>
